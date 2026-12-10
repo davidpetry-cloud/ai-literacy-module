@@ -29,6 +29,7 @@ sources.html       the Sources page: the APA reference list, linked from every f
 course.css         tokens, fonts, header and themes from Singapore Math; status colours from live-sound-eq-sop
 theme-toggle.js    light/dark toggle, loaded in <head> before first paint
 fonts/             self-hosted Lexend + Fraunces (OFL); no third-party font requests
+mark/              footer mark: shared-world.svg (animated, hub only; holds still with reduce motion) and shared-world-still.svg
 vendor/            the attestation-ledger engine, hosted with the site so pages make no third-party requests
 tests/             alignment · governance · render · ui · readability · attest
 scripts/attest.mjs   the attestation desk (`npm run attest`): David runs it; a private page on 127.0.0.1:8091 (attest-desk.js/.css); rules in attest-core.mjs
