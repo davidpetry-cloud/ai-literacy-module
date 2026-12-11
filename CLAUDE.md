@@ -7,7 +7,7 @@ Read this before touching anything. It is the contract, not a summary.
 
 ## What this is
 
-A twelve-lesson AI literacy course, plus Essentials (Essentials 1, 2 and 3 built), for three audiences — educators, professionals
+A twelve-lesson AI literacy course, plus Essentials (Essentials 1, 2 and 3 built; Essentials 4 in design), for three audiences — educators, professionals
 and students — built on the same CPA method as
 `grade6-singapore-math-cpa`, with every factual claim governed by
 `attestation-ledger`. Static site, no build step, deployed to GitHub Pages from
@@ -43,6 +43,7 @@ docs/lesson-13-design.md   Essentials 1 (Staying Secure in the Age of AI) design
 docs/lesson-14-design.md   Essentials 2 (Keeping Your Devices and Accounts Safe) design and checked sources; built 2026-10-13
 docs/lesson-15-design.md   Essentials 3 (Talking With AI on the Phone) design and checked sources; built 2026-10-16
 docs/lesson-15-research.md Essentials 3 source research (2026-10-13), re-checked on the sources' own sites at build time
+docs/lesson-16-design.md   Essentials 4 (When a Crisis Calls) design, approved 2026-12-10; registered, not built (sources to open first)
 docs/essentials-gaps-ai-calls-and-security.md  AI voice-bot calls (built into Essentials 1, 2026-10-08) and Essentials 2's plan, ranking and checked sources
 docs/lesson-08-design.md   Lesson 8 (Human-Centered AI) design and checked sources
 docs/dark-triad-series.md  plan for a later series on recognising exploitative behaviour
@@ -249,7 +250,7 @@ shorter and plainer. Never raise a ceiling to make a lesson pass.
   in `course.js`), each a value ramp from deep to lighter, low in saturation:
   Using AI well 1–5 in fired clay, Building for people 6–8 in steely blue (David, 2026-10-21, from his colour study; it was olive),
   Recognising manipulation 9–12 in forest pine (David, 2026-10-21; it was charcoal). The Essentials are cool
-  stones: cobalt slate (1, nudged toward cobalt on 2026-10-21 to stay clear of steely blue), verdigris (2) and basalt (3). `--lN` is the accent (borders,
+  stones: cobalt slate (1, nudged toward cobalt on 2026-10-21 to stay clear of steely blue), verdigris (2), basalt (3) and storm slate (4, David, 2026-12-10). `--lN` is the accent (borders,
   links, labels), readable as text on a card; `--fN` is the fill under `--on-lc`
   text, deep in both themes. No pinks and no fluorescents. Every colour is always
   paired with the lesson number and the theme's name.
