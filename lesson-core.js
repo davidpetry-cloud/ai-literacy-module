@@ -1365,6 +1365,199 @@ function wireCalls(doc, calls) {
   });
 }
 
+/* ---------- crisis-clock and board (Essentials 4): one emergency, many messages, and who acts when ---------- */
+
+// Every event is genuine, someone pretending, or real but breaking a rule. Words, not colour, carry the key.
+export const REAL_LABEL = { genuine: "Genuine", fake: "Fake: someone pretending", broken: "Real, but it breaks a rule" };
+const REAL_OPTIONS = Object.entries(REAL_LABEL).map(([id, label]) => ({ id, label }));
+export const EVENT_KIND = { alert: "Emergency alert", call: "Phone call (written out)", text: "Text message", system: "System notice", app: "Notice in an app", seen: "Something you see", draft: "Draft for the public" };
+const CLOCK_QUESTIONS = ["real", "who", "soon"];
+const optLabel = (opts, id) => opts.find((o) => o.id === id)?.label;
+
+/** Time is simulated, not live (WCAG 2.2.1): the clock moves only when the learner presses Next event. */
+export function clockStatus(visible, total) {
+  return visible < total ? `Showing ${visible} of ${total} events. Press Next event for the next one.` : `All ${total} events shown.`;
+}
+
+/** The learner's three answers for one event against the key, each in words and a shape (✓, ✕ or –). */
+export function clockVerdicts(clock, ev, picked = {}) {
+  const rows = [
+    ["Real or fake", REAL_OPTIONS, "real"],
+    [clock.whoAsk.replace(/\?$/, ""), clock.who, "who"],
+    ["How soon", clock.soon, "soon"]
+  ];
+  return rows.map(([q, opts, k]) => {
+    const mine = picked[k] && optLabel(opts, picked[k]);
+    return { q, best: optLabel(opts, ev.key[k]), verdict: !mine ? "– Not chosen yet." : picked[k] === ev.key[k] ? "✓ You matched." : `✕ You chose: ${mine}.` };
+  });
+}
+
+export function clockAnswer(clock, ev, picked) {
+  const lines = clockVerdicts(clock, ev, picked).map((v) => `<p><b class="k k-best">${esc(v.q)}: ${esc(v.best)}</b> <span class="pc-verdict">${esc(v.verdict)}</span></p>`);
+  return `${lines.join("")}<p>${esc(ev.why)}</p>${ev.clock ? `<p><b>Clock:</b> ${esc(ev.clock)}</p>` : ""}`;
+}
+
+// One event at a time, in time order, so a group can compare choices before moving on.
+// Nothing typed, nothing sent; Start again clears every event.
+function clockExercise(clock, provenanceNote) {
+  const [here, there] = clock.zones, n = clock.events.length;
+  const question = (name, legend, opts, where) =>
+    `<fieldset class="pc-pause"><legend>${esc(legend)}</legend><div class="sh-choices pc-choices">${opts
+      .map((o) => `<label><input type="radio" name="${name}" value="${esc(o.id)}"><span>${esc(o.label)}<span class="sr">: ${where}</span></span></label>`)
+      .join("")}</div></fieldset>`;
+  return `<figure class="passage clock">
+        <ol class="messages">${clock.events
+          .map((ev, i) => {
+            const id = `cc-${i + 1}`, where = `event ${i + 1}`;
+            return `<li class="message cc-event" data-event="${i}"${i ? " hidden" : ""}><p class="msg-head"><span class="msg-kind">Event ${i + 1} of ${n}. ${esc(EVENT_KIND[ev.kind])}</span> <span class="msg-from">${esc(ev.time)} ${esc(here)} · ${esc(ev.alt)} ${esc(there)}. From: ${esc(ev.from)}</span></p><p>${esc(ev.text)}</p>${question(`${id}-real`, "Real or fake?", REAL_OPTIONS, where)}${question(`${id}-who`, clock.whoAsk, clock.who, where)}${question(`${id}-soon`, "How soon?", clock.soon, where)}<button type="button" class="btn quiet pc-reveal cc-reveal" data-event="${i}" aria-expanded="false" aria-controls="${id}-answer">Show the answer<span class="sr"> for event ${i + 1}</span></button><div class="pc-answer" id="${id}-answer" hidden></div></li>`;
+          })
+          .join("")}</ol>
+        <p class="so-status" id="clk-status" aria-live="polite">${esc(clockStatus(1, n))}</p>
+        <div class="sh-actions"><button type="button" class="btn" id="cc-next">Next event</button> <button type="button" class="btn quiet" id="cc-reset">Start again<span class="sr">: all events</span></button></div>
+        <figcaption>${provenanceNote}</figcaption>
+      </figure>`;
+}
+
+/** How many events the learner has given a person or team, and how many match the key once shown. */
+export function boardStatus(choices, clock, shown = false) {
+  const n = clock.events.length;
+  const placed = clock.events.filter((_, i) => choices[i]?.who).length;
+  const right = clock.events.filter((ev, i) => choices[i]?.who === ev.key.who).length;
+  let text;
+  if (!placed) text = `Nothing on the board yet. Choose who acts for each event in the Crisis Clock.`;
+  else if (!shown) text = `${placed} of ${n} events on the board.${placed === n ? " Show the answers when you're ready." : ""}`;
+  else text = `${right} of ${n} match the answers.${placed < n ? ` ${n - placed} not placed yet.` : ""}`;
+  return { placed, right, text };
+}
+
+function boardLabel(clock, choices, shown) {
+  let label = `Grid with ${clock.who.length} rows, ${clock.boardRows}, and ${clock.events.length} columns, the events in time order.`;
+  const placed = clock.events.map((ev, i) => ({ ev, i })).filter(({ i }) => choices[i]?.who);
+  label += placed.length ? " " + placed.map(({ ev, i }) => `Event ${i + 1}, ${ev.time}: you chose ${optLabel(clock.who, choices[i].who)}.`).join(" ") : " Empty until you choose who acts.";
+  if (shown) label += " Answers: " + clock.events.map((ev, i) => `event ${i + 1}, ${optLabel(clock.who, ev.key.who)}, ${optLabel(clock.soon, ev.key.soon).toLowerCase()}`).join("; ") + ".";
+  return label;
+}
+
+export function boardGrid(clock, choices = {}, { shown = false } = {}) {
+  // Row labels sit left of the grid, as in the sorter; columns are the events, numbered in time order.
+  const rowText = (w) => w.short ?? w.label;
+  const x0 = Math.max(130, Math.ceil(12 + 8.6 * Math.max(...clock.who.map((w) => rowText(w).length))));
+  const y0 = 44, cw = 46, rh = 56, w = x0 + cw * clock.events.length + 8, h = y0 + rh * clock.who.length + 8;
+  const cells = [];
+  clock.events.forEach((_, c) => cells.push(`<text x="${x0 + c * cw + cw / 2}" y="28" class="g-col">${c + 1}</text>`));
+  clock.who.forEach((who, r) => {
+    cells.push(`<text x="${x0 - 12}" y="${y0 + r * rh + rh / 2 + 5}" class="g-row">${esc(rowText(who))}</text>`);
+    // Once shown, the answer's cell gets a dashed outline: shape, not colour, carries the key.
+    clock.events.forEach((ev, c) => cells.push(`<rect x="${x0 + c * cw}" y="${y0 + r * rh}" width="${cw}" height="${rh}" class="g-cell${shown && ev.key.who === who.id ? " g-aim" : ""}"/>`));
+  });
+  const marks = clock.events
+    .map((_, c) => {
+      const r = clock.who.findIndex((who) => who.id === choices[c]?.who);
+      if (r < 0) return "";
+      const cx = x0 + c * cw + cw / 2, cy = y0 + r * rh + rh / 2;
+      return `<g class="g-mark"><circle cx="${cx}" cy="${cy}" r="15"/><text x="${cx}" y="${cy + 5}">${c + 1}</text></g>`;
+    })
+    .join("");
+  return `<svg class="grid" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(boardLabel(clock, choices, shown))}">${cells.join("")}${marks}</svg>`;
+}
+
+export function boardView(clock, choices = {}, { shown = false } = {}) {
+  const rows = clock.who.map((who) => ({ label: who.label, cells: [clock.events.map((_, i) => ({ i })).filter(({ i }) => choices[i]?.who === who.id).map(({ i }) => ({ word: "Event", n: i + 1 }))] }));
+  const answers = shown
+    ? `<ol class="sh-answers">${clock.events
+        .map((ev, i) => {
+          const mine = choices[i]?.who;
+          const verdict = !mine ? "– Not placed" : mine === ev.key.who ? "✓ You matched" : `✕ You chose ${optLabel(clock.who, mine)}`;
+          return `<li><b class="k k-best">${esc(optLabel(clock.who, ev.key.who))}</b> <span class="sh-verdict">${esc(verdict)}.</span> ${esc(ev.time)}, ${esc(optLabel(clock.soon, ev.key.soon).toLowerCase())}.${ev.key.clock ? ` ${esc(ev.key.clock)}` : ""}</li>`;
+        })
+        .join("")}</ol>`
+    : "";
+  return boardGrid(clock, choices, { shown }) + gridTable(boardLabel(clock, choices, shown), esc(clock.whoAsk.replace(/\?$/, "")), ["Events"], rows) + answers;
+}
+
+function boardBuilder(clock) {
+  return `
+      <p class="so-status" id="cb-status" aria-live="polite">${esc(boardStatus({}, clock).text)}</p>
+      <div class="figure" id="cb-figure">${boardView(clock)}</div>
+      <div class="sh-actions"><button type="button" class="btn" id="cb-reveal">Show the answers</button></div>`;
+}
+
+function wireClock(doc, clock) {
+  const box = doc.querySelector(".clock"), n = clock.events.length;
+  const fig = doc.querySelector("#cb-figure"), boardBtn = doc.querySelector("#cb-reveal");
+  let boardShown = false;
+  const picked = (i) => Object.fromEntries(CLOCK_QUESTIONS.map((q) => [q, box.querySelector(`input[name="cc-${i + 1}-${q}"]:checked`)?.value]).filter(([, v]) => v));
+  const choices = () => Object.fromEntries(clock.events.map((_, i) => [i, picked(i)]));
+  const events = () => [...box.querySelectorAll(".cc-event")];
+  const visible = () => events().filter((li) => !li.hidden).length;
+  const status = () => {
+    box.querySelector("#clk-status").textContent = clockStatus(visible(), n);
+    box.querySelector("#cc-next").hidden = visible() >= n;
+  };
+  const drawAnswer = (i) => {
+    box.querySelector(`#cc-${i + 1}-answer`).innerHTML = clockAnswer(clock, clock.events[i], picked(i));
+  };
+  const drawBoard = () => {
+    if (!fig) return;
+    fig.innerHTML = boardView(clock, choices(), { shown: boardShown });
+    doc.querySelector("#cb-status").textContent = boardStatus(choices(), clock, boardShown).text;
+    boardBtn.textContent = boardShown ? "Hide the answers" : "Show the answers";
+  };
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "cc-next") {
+      const li = events()[visible()];
+      if (!li) return;
+      li.hidden = false;
+      status();
+      // The new event takes focus, so it is read and the learner carries on from there.
+      li.tabIndex = -1;
+      li.focus();
+    } else if (b.id === "cc-reset") {
+      for (const r of box.querySelectorAll("input")) r.checked = false;
+      events().forEach((li, i) => (li.hidden = i > 0));
+      for (const rb of box.querySelectorAll(".cc-reveal")) {
+        rb.setAttribute("aria-expanded", "false");
+        rb.firstChild.textContent = "Show the answer";
+      }
+      for (const a of box.querySelectorAll(".pc-answer")) a.hidden = true;
+      status();
+      drawBoard();
+      box.querySelector("input").focus();
+      const live = doc.querySelector("#announce");
+      if (live) live.textContent = "Started the Crisis Clock again. Back to event 1, nothing is chosen, and the answers are hidden.";
+    } else if (b.classList.contains("cc-reveal")) {
+      const i = Number(b.dataset.event), answer = doc.getElementById(b.getAttribute("aria-controls"));
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      b.firstChild.textContent = open ? "Hide the answer" : "Show the answer";
+      answer.hidden = !open;
+      // On show, hand focus to the answer so it is read; on hide, stay on the button.
+      if (open) {
+        drawAnswer(i);
+        answer.tabIndex = -1;
+        answer.focus();
+      }
+    }
+  });
+  // An open answer follows the learner's choice, and the board follows every choice of who acts.
+  box.addEventListener("change", (e) => {
+    const m = e.target.name?.match(/^cc-(\d+)-/);
+    if (!m) return;
+    if (!box.querySelector(`#cc-${m[1]}-answer`).hidden) drawAnswer(Number(m[1]) - 1);
+    drawBoard();
+  });
+  boardBtn?.addEventListener("click", () => {
+    boardShown = !boardShown;
+    drawBoard();
+    if (boardShown) {
+      fig.tabIndex = -1;
+      fig.focus();
+    }
+  });
+}
+
 /* ---------- requests and recover (Essentials 2): say yes, say no or check first; and recovery steps in order ---------- */
 
 // Three answers, not two, so learners practise the middle habit: not panic, not click, check.
@@ -1760,7 +1953,7 @@ export function claimLessons() {
   const out = {};
   for (const l of COURSE.lessons.filter((x) => x.ready)) {
     for (const s of l.stages) {
-      const ids = [...(s.principles ?? []), s.claim, ...Object.values(s.tracks ?? {}).map((t) => (t.passage ?? t.pair ?? t.signoffs ?? t.classify ?? t.screen ?? t.thread ?? t.chat ?? t.respond ?? t.inbox ?? t.requests ?? t.calls)?.claim)];
+      const ids = [...(s.principles ?? []), s.claim, ...Object.values(s.tracks ?? {}).map((t) => (t.passage ?? t.pair ?? t.signoffs ?? t.classify ?? t.screen ?? t.thread ?? t.chat ?? t.respond ?? t.inbox ?? t.clock ?? t.requests ?? t.calls)?.claim)];
       for (const id of ids.filter(Boolean)) if (!(out[id] ??= []).includes(l.n)) out[id].push(l.n);
     }
   }
@@ -1999,7 +2192,8 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   const isInbox = exercise === "inbox";
   const isRequests = exercise === "requests";
   const isCalls = exercise === "pause-call";
-  const artefact = { passage: art.passage, "prompt-pair": art.pair, "sign-offs": art.signoffs, classify: art.classify, screen: art.screen, audit: art.screen, judge: art.screen, thread: art.thread, chat: art.chat, respond: art.respond, inbox: art.inbox, requests: art.requests, "pause-call": art.calls }[exercise];
+  const isClock = exercise === "crisis-clock";
+  const artefact = { passage: art.passage, "prompt-pair": art.pair, "sign-offs": art.signoffs, classify: art.classify, screen: art.screen, audit: art.screen, judge: art.screen, thread: art.thread, chat: art.chat, respond: art.respond, inbox: art.inbox, requests: art.requests, "pause-call": art.calls, "crisis-clock": art.clock }[exercise];
 
   header.dataset.lesson = lesson.n;
   // Each lesson's tab says which lesson it is (WCAG 2.4.2, Page Titled).
@@ -2027,6 +2221,8 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
         ? `Written by ${esc(modelName(artefact.model))}, an AI model, for this lesson. The requests, apps and companies are made up.`
         : isCalls
         ? `Written by ${esc(modelName(artefact.model))}, an AI model, for this lesson. The calls, callers and companies are made up.`
+        : isClock
+        ? `Written by ${esc(modelName(artefact.model))}, an AI model, for this lesson. The city, the events, the people and the organisations are made up.`
         : isChat
         ? `Written by ${esc(modelName(artefact.model))}, an AI model, for this lesson, as if an AI tool had replied. The tool and the chat are made up.`
         : isThread
@@ -2061,6 +2257,8 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
         ? requestsExercise(artefact, provenanceNote)
         : isCalls
         ? callsExercise(artefact, provenanceNote)
+        : isClock
+        ? clockExercise(artefact, provenanceNote)
         : isChat
         ? chatExercise(artefact, provenanceNote)
         : isThread
@@ -2074,6 +2272,8 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   const overlap = pictorial.figure === "overlap";
   // The sorter follows its figure, not the exercise: Essentials 1 and 3 both use it.
   const share = pictorial.figure === "share";
+  // Essentials 4's board draws the learner's own Crisis Clock choices, so it follows the exercise's artefact.
+  const board = pictorial.figure === "board";
   const pictorialBody = isPair
     ? `<div class="figure" id="compare">${promptCompare(artefact)}</div>`
     : isSignoff
@@ -2084,6 +2284,8 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
         ? planBuilder(pictorial, artefact.situations)
         : share
         ? shareSorter(pictorial)
+        : board
+        ? boardBuilder(artefact)
         : isRequests
         ? recoverBuilder(pictorial)
         : isChat
@@ -2193,6 +2395,7 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   else if (isRespond) wirePlan(doc, pictorial, artefact.situations);
   else if (share) wireShare(doc, pictorial);
   else if (isRequests) wireRecover(doc, pictorial);
+  else if (board) wireClock(doc, artefact);
   else if (overlap) wireOverlap(doc, pictorial.overlap);
   else if (scale) wireGrid(doc, (revealed) => checkScaleView(artefact.uses, { revealed }), "scale");
   else wireGrid(doc, (revealed) => confidenceView(artefact.sentences, { revealed }));

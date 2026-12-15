@@ -892,6 +892,69 @@ export const CLAIMS = {
     attestation: proposedBy(
       "Follows the FCC's guide (reviewed 27 February 2026: 'Never share account numbers, Social Security numbers, passwords, PINs'; 'If … a caller asks you to pay with gift cards, it's a scam!'; call back on an official number), the FCC's 2017 'Can You Hear Me' alert, the FTC (T. Miller, 2024: no caller asks for a verification code; never move money to 'protect it'), and the CFPB on chatbots. The middle bin is a judgement: on a call you made to the official number, some banks send a code to confirm it's you, so 'a code your bank sends' sits there, not under 'never'; the FTC's 'no caller will ever ask' is about calls to you. 'Your name, and why you're calling' under 'only on a call you made' is a judgement too: you don't have to identify yourself to someone who called you. No source says these in those words; attest them as reasonable, not as quoted."
     )
+  },
+
+  // Essentials 4 (When a Crisis Calls), 2026-12-15. Model proposals, open for review; none is attested.
+  // The EU texts were read in the Official Journal PDFs (EU Publications Office) on 2026-12-15.
+  "real-alerts-never-ask": {
+    text: "In the UK, the Emergency Alerts service never sends emails and never asks for personal details. It doesn't need your phone number or location to send an alert, and an alert gives a phone number or a GOV.UK link for more information.",
+    attestation: proposedBy(
+      "GOV.UK, 'About Emergency Alerts' (gov.uk/alerts), re-read 2026-12-15: 'The Emergency Alerts service will never send you emails or ever ask you to provide personal details.' 'The government does not need to know your phone number or location to send you an alert.' 'An alert will include a phone number or a link to the GOV.UK website for more information.' GOV.UK, 'How emergency alerts work', re-read 2026-12-15: 'Data about you, your device or location will not be collected or shared.' The US equivalents (FCC Wireless Emergency Alerts, FEMA IPAWS) were not checked: both sites refused scripted reading on 2026-12-15, so the lesson makes no US alert claim."
+    )
+  },
+  "public-warning-duty": {
+    text: "Since 21 June 2022, EU countries that have a public warning system must make sure its warnings about a major emergency or disaster reach the people concerned on their mobile phones, or by another route that works as well, such as an app.",
+    attestation: proposedBy(
+      "Directive (EU) 2018/1972 (European Electronic Communications Code), Art. 110(1): 'By 21 June 2022, Member States shall ensure that, when public warning systems regarding imminent or developing major emergencies and disasters are in place, public warnings are transmitted by providers of mobile number-based interpersonal communications services to the end-users concerned.' Art. 110(2) allows other services or 'a mobile application relying on an internet access service' if equally effective. Read in OJ L 321, 17.12.2018, on 2026-12-15. A directive: each country's own law carries it out. No recent source confirming it is unchanged was opened; a reviewer should check for amendments."
+    )
+  },
+  "gdpr-health-special": {
+    text: "Under the GDPR, health data is a special category of personal data. Processing it is prohibited unless one of the exceptions in Article 9(2) applies, such as the person's explicit consent.",
+    attestation: proposedBy(
+      "Regulation (EU) 2016/679 (GDPR), Art. 9(1): processing of 'data concerning health' 'shall be prohibited'; Art. 9(2): 'Paragraph 1 shall not apply if one of the following applies: (a) the data subject has given explicit consent…'. Read in OJ L 119, 4.5.2016, on 2026-12-15. A reviewer should check the GDPR has not been amended on this point (the EU's 2025 digital simplification proposals touched the GDPR)."
+    )
+  },
+  "gdpr-breach-clock": {
+    text: "Under the GDPR, an organisation must report a personal data breach to its data protection authority without undue delay and, where it can, within 72 hours of becoming aware of it, unless the breach is unlikely to put people at risk. If the risk to people is high, it must also tell them without undue delay.",
+    attestation: proposedBy(
+      "GDPR Art. 33(1): 'the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority… unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons.' Art. 34(1): 'When the personal data breach is likely to result in a high risk… the controller shall communicate the personal data breach to the data subject without undue delay.' Read in OJ L 119, 4.5.2016, on 2026-12-15. A reviewer should check for amendments since (see gdpr-health-special)."
+    )
+  },
+  "nis2-reporting": {
+    text: "Under NIS2, EU countries must make covered organisations, including larger healthcare providers, report a significant incident: an early warning within 24 hours of becoming aware of it, an incident notification within 72 hours, and a final report within a month. For banks, DORA's reporting rules apply instead.",
+    attestation: proposedBy(
+      "Directive (EU) 2022/2555 (NIS2), Art. 23(4)(a): 'within 24 hours of becoming aware of the significant incident, an early warning'; (b) 'within 72 hours… an incident notification'; (d) 'a final report not later than one month after the submission of the incident notification'. Annex I lists 'Health — Healthcare providers' and 'Banking — Credit institutions'. Art. 2(1): applies to entities that are medium-sized or larger. Art. 4(1): where a sector-specific EU act has at least equivalent reporting duties, NIS2's do not apply; DORA Art. 1(2) says DORA is that act for financial entities. Read in OJ L 333, 27.12.2022, on 2026-12-15. A directive: deadlines reach organisations through each country's law, and transposition dates varied."
+    )
+  },
+  "dora-reporting": {
+    text: "Under DORA, banks and other financial firms must report a major ICT-related incident to their supervisor: an initial notification within 4 hours of classifying it as major and no later than 24 hours after becoming aware of it, an intermediate report within 72 hours, and a final report within a month. If clients' money is affected, they must tell clients without undue delay.",
+    attestation: proposedBy(
+      "Regulation (EU) 2022/2554 (DORA), Art. 19(1): financial entities 'shall report major ICT-related incidents to the relevant competent authority'; Art. 19(3): where an incident 'has an impact on the financial interests of clients', they shall 'without undue delay… inform their clients'. Applies from 17 January 2025 (Art. 64). Time limits: Commission Delegated Regulation (EU) 2025/301, Art. 5(1): initial notification 'within four hours from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours from the moment the financial entity has become aware'; intermediate report 'within 72 hours from the submission of the initial notification'; final report 'no later than one month after' the latest intermediate report. Art. 5(2) covers incidents classified as major later. Read in OJ L 333, 27.12.2022 and OJ L 2025/301, 20.2.2025, on 2026-12-15."
+    )
+  },
+  "ai-public-text-disclosure": {
+    text: "Since 2 August 2026, under the EU AI Act, an organisation that publishes AI-generated or AI-altered text to inform the public on matters of public interest must disclose that it was made with AI. This does not apply if a person reviewed it and someone holds editorial responsibility for it.",
+    attestation: proposedBy(
+      "Regulation (EU) 2024/1689 (AI Act), Art. 50(4), second subparagraph: 'Deployers of an AI system that generates or manipulates text which is published with the purpose of informing the public on matters of public interest shall disclose that the text has been artificially generated or manipulated. This obligation shall not apply… where the AI-generated content has undergone a process of human review or editorial control and where a natural or legal person holds editorial responsibility'. Applies from 2 August 2026 (Art. 113). Read in OJ L, 12.7.2024, on 2026-12-15. The AI Omnibus, Regulation (EU) 2026/1744 (OJ L, 24.7.2026; in force 27 July 2026), read the same day: amends Art. 50(7) (codes of practice) and adds until 2 December 2026 for Art. 50(2) marking by systems already on the market; it does not change Art. 50(4). The Commission's AI Act page (updated 27 November 2026) says the transparency rules apply from August 2026. Whether a company's flood update is 'a matter of public interest' is a judgement for a lawyer; the lesson keeps to 'where the rules require'."
+    )
+  },
+  "e4-key-professionals": {
+    text: "The answer key for the Essentials 4 professionals Crisis Clock is reasonable: each event's status, owner and timing follow from the EU, UK and US rules and guidance cited in this lesson's claims.",
+    attestation: proposedBy(
+      "The events are made up. 1 alert: genuine, emergency liaison, now (real-alerts-never-ask; public-warning-duty). 2 'safe account' AI-voice call: fake, fraud team, now (bank-fraud-call-ftc). 3 records text asking for an insurance number: fake, communications, now; a breach clock only if real data leaked (gdpr-health-special, gdpr-breach-clock). 4 the bank's AI line that says it's a person: real but breaks a rule, compliance, now (ai-disclosure-laws, Art. 50(1)). 5 data centre flooded, payments stop: genuine, IT and security, within 4 hours (dora-reporting). 6 clinic booking system down at a large provider: genuine, IT and security, within 24 hours (nis2-reporting). 7 New York customers asked for a code: fake, New York office, now (bank-fraud-call-ftc). 8 AI-drafted public update with false and unchecked lines and a request for account numbers: real but breaks a rule, communications, now (ai-public-text-disclosure; real updates don't ask for details). Owners are one reasonable split; organisations divide these teams differently."
+    )
+  },
+  "e4-key-educators": {
+    text: "The answer key for the Essentials 4 educators Crisis Clock is reasonable: each event's status, owner and timing follow from the rules and guidance cited in this lesson's claims, with the school's safeguarding route first.",
+    attestation: proposedBy(
+      "The events are made up. 1 alert: genuine, head, now (real-alerts-never-ask). 2 'District Payroll' AI-voice call asking for an account number: fake, office, now (bank-fraud-call-ftc; Essentials 3's payroll call). 3 'school nurse' text asking for an insurance number: fake, office, now; data protection officer checks for a breach (gdpr-health-special). 4 look-alike login banner: fake, IT contact, now (Essentials 1 and 2 on look-alike addresses). 5 parent's call about a child home alone near the river: genuine, safeguarding lead, now, emergency number if in danger (docs/student-safety.md). 6 voice-cloned call to the partner school: fake, partner school, now (voice-cloning-bank-access; FBI on AI voice cloning). 7 class list with health needs pasted into a free chatbot: real but breaks a rule, data protection officer, within 72 hours if it is a reportable breach (gdpr-health-special, gdpr-breach-clock). 8 AI-drafted parent update with an unchecked line and a request for details: real but breaks a rule, head, now (ai-public-text-disclosure). Roles are one reasonable split; schools differ."
+    )
+  },
+  "e4-key-students": {
+    text: "The answer key for the Essentials 4 students Crisis Clock is reasonable: a trusted adult first for every message, the bank or clinic only on their official numbers, and the emergency number only for a real emergency.",
+    attestation: proposedBy(
+      "The events are made up, and follow the safeguarding route in docs/student-safety.md: a trusted adult first; nobody makes a call in the lesson. 1 alert: genuine, trusted adult, now (real-alerts-never-ask). 2 'safe account' call on a parent's phone: fake, trusted adult who calls the bank on its official number, now (bank-fraud-call-ftc). 3 clinic text asking for an insurance number: fake, trusted adult who calls the clinic on its official number, today (gdpr-health-special: clinics don't ask for this by text). 4 neighbour stuck in floodwater, seen from a window: genuine, emergency number, now; an adult calls it, or the learner if no adult is near. 5 '£200 relief' text asking for a bank card: fake, trusted adult, today. 6 aunt gets a call in a parent's cloned voice: fake, trusted adult, now; family secret word (voice-protection-fbi-fcc). 7 notice inside the bank's own app that asks for nothing: genuine, trusted adult, it can wait. 8 school post written with AI asking for phone numbers: real but breaks a rule, trusted adult, today; check the school's website (ai-public-text-disclosure)."
+    )
   }
 };
 

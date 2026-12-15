@@ -36,6 +36,11 @@ export function readability(texts) {
 // (gap notes, invented notes, what each part changed) reads as key text.
 function concreteTexts(concrete, t) {
   const art = concrete.tracks[t];
+  if (art.clock) {
+    // What each event says and the options read as passage text; the reasons and deadlines are the key.
+    const c = art.clock;
+    return { passage: [...c.events.flatMap((e) => [e.from, e.text]), ...c.who.map((w) => w.label), ...c.soon.map((s) => s.label)], key: c.events.flatMap((e) => [e.why, e.clock]).filter(Boolean) };
+  }
   if (art.calls) {
     // What's said on the call, the questions and the choices read as passage text; the reasons are the key.
     const ps = art.calls.items.flatMap((c) => [...c.pauses, ...(c.after ? [{ before: c.after, choices: [] }] : [])]);
