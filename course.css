@@ -577,12 +577,12 @@ svg.grid{width:100%;min-width:560px;height:auto;font-family:var(--sans)}
 .chat .who-said{font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;color:var(--ink-3)}
 .k-helpful{color:var(--att-text)} .k-flattery{color:var(--prop)} .k-guilt{color:var(--rej)} .k-pressure{color:var(--exp)} .k-product{color:var(--teal-text)} .k-human{color:var(--ink-2)}
 /* Essentials 1: an inbox of messages, and the what's-safe-to-share sorter */
-.inbox .messages,.requests .messages,.calls .messages{padding-left:24px;margin:0;display:grid;gap:12px}
-.inbox .message,.requests .message,.calls .message{border:1.5px solid var(--edge);border-radius:var(--r-md);padding:12px 16px;background:var(--card)}
-.inbox .message p,.requests .message p,.calls .message p{margin:0 0 4px}
-.inbox .msg-head,.requests .msg-head,.calls .msg-head{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--ink-3)}
-.inbox .msg-kind,.requests .msg-kind,.calls .msg-kind{font-weight:700;color:var(--ink-2)}
-.inbox .msg-from,.inbox .msg-subject,.requests .msg-from,.calls .msg-from{overflow-wrap:anywhere}
+.inbox .messages,.requests .messages,.calls .messages,.clock .messages{padding-left:24px;margin:0;display:grid;gap:12px}
+.inbox .message,.requests .message,.calls .message,.clock .message{border:1.5px solid var(--edge);border-radius:var(--r-md);padding:12px 16px;background:var(--card)}
+.inbox .message p,.requests .message p,.calls .message p,.clock .message p{margin:0 0 4px}
+.inbox .msg-head,.requests .msg-head,.calls .msg-head,.clock .msg-head{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--ink-3)}
+.inbox .msg-kind,.requests .msg-kind,.calls .msg-kind,.clock .msg-kind{font-weight:700;color:var(--ink-2)}
+.inbox .msg-from,.inbox .msg-subject,.requests .msg-from,.calls .msg-from,.clock .msg-from{overflow-wrap:anywhere}
 .k-genuine{color:var(--att-text)} .k-scam{color:var(--exp)}
 .k-fine{color:var(--att-text)} .k-keep{color:var(--exp)}
 .sh-item{border:0;padding:0;margin:0 0 8px;min-width:0}
@@ -614,8 +614,10 @@ svg.grid{width:100%;min-width:560px;height:auto;font-family:var(--sans)}
 .pc-answer{border:1.5px solid var(--edge);border-radius:var(--r-md);padding:8px 12px;background:var(--card);margin:4px 0 0}
 .pc-answer:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .pc-verdict{font-weight:600}
-.calls .sh-actions{margin:16px 0 0}
-.calls .sh-actions .btn{margin:0}
+.calls .sh-actions,.clock .sh-actions{margin:16px 0 0}
+.calls .sh-actions .btn,.clock .sh-actions .btn{margin:0}
+/* Essentials 4: Next event hands focus to the new event, so it shows where the learner is. */
+.clock .cc-event:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .k-best{color:var(--att-text)}
 .k-any{color:var(--att-text)} .k-made{color:var(--prop)} .k-never{color:var(--exp)}
 .rc-list{padding-left:32px;margin:0 0 16px;display:grid;gap:8px;max-width:var(--measure)}
@@ -699,8 +701,8 @@ footer.foot{padding-bottom:calc(48px + 48px)}
     .block{padding:16px 12px}
     /* Nested boxes (a passage holding messages or calls) don't each add a full gutter. */
     .passage{padding:12px 8px 8px}
-    .passage ol,.inbox .messages,.requests .messages,.calls .messages{padding-left:16px}
-    .inbox .message,.requests .message,.calls .message{padding:12px}
+    .passage ol,.inbox .messages,.requests .messages,.calls .messages,.clock .messages{padding-left:16px}
+    .inbox .message,.requests .message,.calls .message,.clock .message{padding:12px}
     /* The Essentials band and the cards inside it don't each add a full gutter either. */
     .card-body{padding:16px}
     .card-band{padding:0 12px 0 16px}

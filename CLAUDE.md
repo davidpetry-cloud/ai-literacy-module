@@ -7,7 +7,7 @@ Read this before touching anything. It is the contract, not a summary.
 
 ## What this is
 
-A twelve-lesson AI literacy course, plus Essentials (Essentials 1, 2 and 3 built; Essentials 4 in design), for three audiences — educators, professionals
+A twelve-lesson AI literacy course, plus Essentials (Essentials 1, 2, 3 and 4 built), for three audiences — educators, professionals
 and students — built on the same CPA method as
 `grade6-singapore-math-cpa`, with every factual claim governed by
 `attestation-ledger`. Static site, no build step, deployed to GitHub Pages from
@@ -43,7 +43,7 @@ docs/lesson-13-design.md   Essentials 1 (Staying Secure in the Age of AI) design
 docs/lesson-14-design.md   Essentials 2 (Keeping Your Devices and Accounts Safe) design and checked sources; built 2026-10-13
 docs/lesson-15-design.md   Essentials 3 (Talking With AI on the Phone) design and checked sources; built 2026-10-16
 docs/lesson-15-research.md Essentials 3 source research (2026-10-13), re-checked on the sources' own sites at build time
-docs/lesson-16-design.md   Essentials 4 (When a Crisis Calls) design, approved 2026-12-10; registered, not built (sources to open first)
+docs/lesson-16-design.md   Essentials 4 (When a Crisis Calls) design and checked sources; built 2026-12-15
 docs/essentials-gaps-ai-calls-and-security.md  AI voice-bot calls (built into Essentials 1, 2026-10-08) and Essentials 2's plan, ranking and checked sources
 docs/lesson-08-design.md   Lesson 8 (Human-Centered AI) design and checked sources
 docs/dark-triad-series.md  plan for a later series on recognising exploitative behaviour
@@ -329,6 +329,7 @@ Sonnet worked well.
 | 13 (Essentials 1) | done | built on Opus (2026-10-05): the `inbox` exercise (made-up messages, genuine or scam, with signs and a second-channel check; `INBOX_LABEL`, `SIGN_LABEL` in `lesson-core.js`) and the `share` sorter (what's safe to put into a public AI tool; `shareStatus`, `shareGrid`, `shareView` in `lesson-core.js`). A pictorial stage may carry its own answer-key `claim`, and a lesson its own `followUp` line. On 2026-10-08 one scam per track became an AI voice-bot call, shown with the `call` kind ("Phone call (written out)") |
 | 14 (Essentials 2) | done | built on Opus (2026-10-13): the `requests` exercise (made-up on-screen requests keyed say yes, say no or check first, with what to look at: where it came from, what it asks to see, a rush; `REQUEST_LABEL`, `LOOK_LABEL` in `lesson-core.js`) and the `recover` builder (eight recovery steps put in order with Move up and Move down, each with a range of right places where the NCSC's and the FTC's orders differ; `recoverStatus`, `recoverMoveText`, `placesText`). Moves, show and Start again are announced in `#announce`. The inbox renderer is untouched; the two share message CSS. Prompt injection moved to the companion module "UX/UI for AI builders" |
 | 15 (Essentials 3) | done | built on Opus (2026-10-16): the `pause-call` exercise (two written-out calls per track, one you didn't make and one you made to the official number, each stopped at four pause points with three choices and a toggling "Show the answer" that hands focus to the answer and follows the learner's choice; `CALL_KIND`, `pauseVerdict`, `pauseAnswer` in `lesson-core.js`) and Essentials 1's `share` sorter generalised to a stage's own `bins` (three here; `short` labels the drawing's rows). Essentials 1's two-bin sort is unchanged, and a test pins its drawing |
+| 16 (Essentials 4) | done | built on Opus (2026-12-15): the `crisis-clock` exercise (one made-up storm, eight events per track shown one at a time with **Next event** and never on a timer, each asked real or fake, who acts and how soon, with a toggling "Show the answer" that follows the learner's choice; `REAL_LABEL`, `EVENT_KIND`, `clockStatus`, `clockVerdicts`, `clockAnswer` in `lesson-core.js`) and the `board` figure (the same choices of who acts, drawn as a grid of people or teams by events with a table twin; `boardStatus`, `boardGrid`, `boardView`). Claims proposed, open for review. |
 
 One lesson per session.
 
@@ -412,9 +413,20 @@ principle, while staying in Lesson 6's abstract stage as the overview. That
 series is not designed yet and goes through the backward-design gate like any
 lesson.
 
-There are 133 claims (Lessons 8, 9 and 10 each added ten on 2026-09-25, Lesson 11 six, Lesson 12 eight, the fact recheck one more, `bau-repeated-behavior`, Essentials 1 eleven on 2026-10-05, two more for its voice-bot rows, `ai-voice-calls` and `uk-159`, on 2026-10-08, and two for its in-call table, `answering-bot-calls` and `ai-disclosure-laws`, on 2026-10-13, and Essentials 2 eleven on 2026-10-13: seven sourced claims and four answer keys, and Essentials 3 twelve on 2026-10-16: eight sourced claims, one of them `bank-fraud-call-ftc` drafted for Essentials 1, and four answer keys). All twelve lessons and Essentials 1, 2 and 3 are built. David attests them
+There are 143 claims (Lessons 8, 9 and 10 each added ten on 2026-09-25, Lesson 11 six, Lesson 12 eight, the fact recheck one more, `bau-repeated-behavior`, Essentials 1 eleven on 2026-10-05, two more for its voice-bot rows, `ai-voice-calls` and `uk-159`, on 2026-10-08, and two for its in-call table, `answering-bot-calls` and `ai-disclosure-laws`, on 2026-10-13, and Essentials 2 eleven on 2026-10-13: seven sourced claims and four answer keys, and Essentials 3 twelve on 2026-10-16: eight sourced claims, one of them `bank-fraud-call-ftc` drafted for Essentials 1, and four answer keys; and Essentials 4 ten on 2026-12-15: seven sourced claims and three answer keys). All twelve lessons and Essentials 1, 2, 3 and 4 are built. David attests them
 himself, one lesson at a time, writing each practitioner block by hand; never a
 Claude session. By 2026-09-25 he had attested six, five of them in Lesson 1.
+
+**Essentials 4, "When a Crisis Calls" (2026-12-15):** built on Opus to David's
+approved stage design (`docs/lesson-16-design.md`, Built). Its ten new claims are
+model proposals, shown as Proposed: none is attested, and David has not reviewed
+them. He asked (2026-12-15) that the lesson ship with them open for review, and
+that others can help: reviewers use the "Review a claim or source" issue form,
+linked from the Sources page. The EU texts were read in the Official Journal
+(EU Publications Office) and the UK alert pages on GOV.UK; each rationale quotes
+what it rests on. US rows (FCC Wireless Emergency Alerts, FEMA IPAWS, HIPAA) and
+Asia-Pacific were left out: those sites refused scripted reading, and David chose
+to ship without them. Deviations from the design are listed in its Built section.
 
 **Essentials 3, "Talking With AI on the Phone" (2026-10-16):** built to David's
 approved stage design (`docs/lesson-15-design.md`, Built). Unlike Essentials 2, every

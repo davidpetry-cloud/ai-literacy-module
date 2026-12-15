@@ -2471,3 +2471,145 @@ describe("attested claim cards count whole days", () => {
     if (rec.attestation.verified === iso.slice(0, 10)) expect(expected).toBe(rec.attestation.ttlDays ?? 730);
   });
 });
+
+// Essentials 4: the Crisis Clock and the coordination board (built 2026-12-15).
+import { clockStatus, boardStatus, REAL_LABEL, EVENT_KIND } from "../lesson-core.js";
+const essentials4 = getLesson(16);
+const e4Doc = (track) => lessonDoc(track, essentials4);
+const clockData = (track) => essentials4.stages[0].tracks[track].clock;
+const choose = (d, i, q, v) => {
+  const r = d.querySelector(`input[name="cc-${i + 1}-${q}"][value="${v}"]`);
+  r.checked = true;
+  r.dispatchEvent(new d.defaultView.Event("change", { bubbles: true }));
+};
+
+describe.each(TRACK_IDS)("essentials 4, %s track", (track) => {
+  const doc = e4Doc(track);
+  const clock = clockData(track), n = clock.events.length;
+
+  it("renders warm-up, concrete, pictorial, abstract, check in order, labelled Essentials 4", () => {
+    expect([...doc.querySelectorAll("[data-stage]")].map((s) => s.dataset.stage)).toEqual(["warmup", "concrete", "pictorial", "abstract", "check"]);
+    expect(doc.querySelector(".top .lesson-no").textContent).toBe("Essentials 4");
+    expect(doc.title).toBe(`Essentials 4: When a Crisis Calls — ${COURSE.title}`);
+    expect(doc.querySelector("header.top").dataset.lesson).toBe("16");
+  });
+
+  it("shows only the first event, in both time zones, with its kind in words and three questions", () => {
+    const evs = doc.querySelectorAll(".clock .cc-event");
+    expect(evs).toHaveLength(n);
+    expect([...evs].map((li) => li.hidden)).toEqual(clock.events.map((_, i) => i > 0));
+    clock.events.forEach((ev, i) => {
+      expect(evs[i].querySelector(".msg-kind").textContent).toBe(`Event ${i + 1} of ${n}. ${EVENT_KIND[ev.kind]}`);
+      expect(evs[i].querySelector(".msg-from").textContent).toBe(`${ev.time} ${clock.zones[0]} · ${ev.alt} ${clock.zones[1]}. From: ${ev.from}`);
+      expect([...evs[i].querySelectorAll("legend")].map((l) => l.textContent)).toEqual(["Real or fake?", clock.whoAsk, "How soon?"]);
+      expect(evs[i].querySelector(`#cc-${i + 1}-answer`).hidden).toBe(true);
+    });
+    expect(doc.querySelector("#clk-status").textContent).toBe(clockStatus(1, n));
+    expect(doc.querySelector(".clock figcaption").textContent).toContain("made up");
+  });
+
+  // WCAG 2.2.1: nothing moves on a timer; the learner moves the clock.
+  it("moves the clock only on Next event, focuses the new event, and hides the button at the end", () => {
+    const d = e4Doc(track), next = d.querySelector("#cc-next");
+    next.click();
+    const second = d.querySelectorAll(".cc-event")[1];
+    expect(second.hidden).toBe(false);
+    expect(d.activeElement).toBe(second);
+    expect(d.querySelector("#clk-status").textContent).toBe(clockStatus(2, n));
+    for (let i = 2; i < n; i++) next.click();
+    expect([...d.querySelectorAll(".cc-event")].every((li) => !li.hidden)).toBe(true);
+    expect(d.querySelector("#clk-status").textContent).toBe(`All ${n} events shown.`);
+    expect(next.hidden).toBe(true);
+  });
+
+  it("shows an answer that hands it focus and follows the learner's choice in words and a symbol", () => {
+    const d = e4Doc(track), ev = clock.events[0];
+    const btn = d.querySelector('.cc-reveal[data-event="0"]'), answer = d.querySelector("#cc-1-answer");
+    expect(btn.textContent).toBe("Show the answer for event 1");
+    btn.click();
+    expect(answer.hidden).toBe(false);
+    expect(btn.getAttribute("aria-expanded")).toBe("true");
+    expect(d.activeElement).toBe(answer);
+    expect(answer.textContent).toContain(`Real or fake: ${REAL_LABEL[ev.key.real]}`);
+    expect(answer.textContent).toContain("– Not chosen yet.");
+    choose(d, 0, "real", ev.key.real);
+    expect(answer.textContent).toContain("✓ You matched.");
+    const wrongWho = clock.who.find((w) => w.id !== ev.key.who);
+    choose(d, 0, "who", wrongWho.id);
+    expect(answer.textContent).toContain(`✕ You chose: ${wrongWho.label}.`);
+    expect(answer.textContent).toContain(ev.why);
+    btn.click();
+    expect(answer.hidden).toBe(true);
+    expect(btn.textContent).toBe("Show the answer for event 1");
+  });
+
+  it("shows a reporting deadline in the answer only where the event has one", () => {
+    const d = e4Doc(track);
+    for (let i = 1; i < n; i++) d.querySelector("#cc-next").click();
+    clock.events.forEach((ev, i) => {
+      d.querySelector(`.cc-reveal[data-event="${i}"]`).click();
+      const text = d.querySelector(`#cc-${i + 1}-answer`).textContent;
+      if (ev.clock) expect(text, ev.id).toContain(`Clock: ${ev.clock}`);
+      else expect(text, ev.id).not.toContain("Clock:");
+    });
+  });
+
+  it("puts each choice of who acts on the board, and marks it against the key once shown", () => {
+    const d = e4Doc(track);
+    expect(d.querySelector("#cb-status").textContent).toBe(boardStatus({}, clock).text);
+    const ev0 = clock.events[0], ev1 = clock.events[1];
+    d.querySelector("#cc-next").click();
+    choose(d, 0, "who", ev0.key.who);
+    const wrong = clock.who.find((w) => w.id !== ev1.key.who);
+    choose(d, 1, "who", wrong.id);
+    expect(d.querySelector("#cb-status").textContent).toBe(`2 of ${n} events on the board.`);
+    const fig = d.querySelector("#cb-figure");
+    expect(fig.querySelector("svg").getAttribute("aria-label")).toContain(`Event 1, ${ev0.time}: you chose ${clock.who.find((w) => w.id === ev0.key.who).label}.`);
+    const btn = d.querySelector("#cb-reveal");
+    btn.click();
+    expect(btn.textContent).toBe("Hide the answers");
+    expect(d.activeElement).toBe(fig);
+    expect(d.querySelector("#cb-status").textContent).toBe(`1 of ${n} match the answers. ${n - 2} not placed yet.`);
+    expect(boardStatus({ 0: { who: ev0.key.who }, 1: { who: wrong.id } }, clock, true).text).toBe(`1 of ${n} match the answers. ${n - 2} not placed yet.`);
+    expect(fig.textContent).toContain("✓ You matched");
+    expect(fig.textContent).toContain(`✕ You chose ${wrong.label}`);
+    expect(fig.textContent).toContain("– Not placed");
+    expect(fig.querySelector("table")).not.toBeNull();
+  });
+
+  it("starts again: back to event 1, nothing chosen, answers hidden, and says so", () => {
+    const d = e4Doc(track);
+    d.querySelector("#cc-next").click();
+    choose(d, 0, "real", clock.events[0].key.real);
+    d.querySelector('.cc-reveal[data-event="0"]').click();
+    d.querySelector("#cc-reset").click();
+    expect([...d.querySelectorAll(".cc-event")].map((li) => li.hidden)).toEqual(clock.events.map((_, i) => i > 0));
+    expect(d.querySelectorAll(".clock input:checked")).toHaveLength(0);
+    expect(d.querySelector("#cc-1-answer").hidden).toBe(true);
+    expect(d.querySelector("#cc-next").hidden).toBe(false);
+    expect(d.querySelector("#announce").textContent).toMatch(/Started the Crisis Clock again/);
+    expect(d.querySelector("#cb-status").textContent).toBe(boardStatus({}, clock).text);
+  });
+
+  it("has no repeated id on the page", () => {
+    const ids = [...doc.querySelectorAll("[id]")].map((el) => el.id);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  it("gives every control on the clock a unique accessible name", () => {
+    const names = [...doc.querySelectorAll(".clock button, .clock label")].map((el) => el.textContent.trim());
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("puts the answer key and every rule under a ledger claim, shown as proposed, never as attested", () => {
+    const ids = [clock.claim, ...essentials4.stages.find((s) => s.kind === "abstract").principles];
+    for (const id of ids) {
+      expect(CLAIMS, id).toHaveProperty(id);
+      expect(CLAIMS[id].attestation.source, id).toBe(CLAIMS[id].attestation.source === "practitioner" ? "practitioner" : "model");
+    }
+    for (const id of ["real-alerts-never-ask", "public-warning-duty", "gdpr-health-special", "gdpr-breach-clock", "nis2-reporting", "dora-reporting", "ai-public-text-disclosure", clock.claim]) {
+      expect(CLAIMS[id].attestation.source, id).toBe("model");
+      expect(CLAIMS[id].attestation.by, id).toBeNull();
+    }
+  });
+});

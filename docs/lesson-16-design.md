@@ -8,8 +8,8 @@ approved by David on 2026-12-10, and the stage design the same day (with "Crisis
 capitalised). **Registered 2026-12-10:** `lessons/lesson-16.js` holds the objectives, warm-up
 and check (`ready: false`), it is in `course.js`, and its colour is storm slate, `--l16`
 #3E4A56 light / #AAB8C6 dark, `--f16` #3E4A56 / #4B5765 (text contrast 7.0 to 9.1 in
-both themes). The hub lists it under Essentials as in design. Next: open the sources,
-then build the stages.
+both themes). **Built 2026-12-15** on Opus (see Built, at the end). Its claims are model
+proposals, open for review; none is attested.
 
 **Why its own essential (David, 2026-12-09):** David asked for a scenario where a
 person's bank or healthcare provider seems to call, but the call breaks the
@@ -249,3 +249,38 @@ There is also one answer-key claim per track for the Crisis Clock (three in all)
    US are attested.
 4. Model: Opus for the build, since it adds two tools (`crisis-clock` and the coordination
    board). One lesson per session.
+
+## Built (2026-12-15)
+
+Built on Opus to the approved stage design. `ready: true`.
+
+**Claims: proposed, not attested.** The ten new claims (`real-alerts-never-ask`,
+`public-warning-duty`, `gdpr-health-special`, `gdpr-breach-clock`, `nis2-reporting`,
+`dora-reporting`, `ai-public-text-disclosure`, and the answer keys `e4-key-educators`,
+`e4-key-professionals`, `e4-key-students`) are model proposals and show as Proposed.
+David asked (2026-12-15) that the lesson ship with them open for review, and that
+others can help check them. To review one, use the "Review a claim or source" issue
+form, linked from the Sources page. Only David attests, at the desk.
+
+**How the sources were read.** The EU texts in the Official Journal PDFs from the EU
+Publications Office: GDPR Arts 9, 33 and 34; EECC Art 110; NIS2 Arts 2, 4 and 23 and
+Annex I; DORA Arts 1, 19 and 64 and Delegated Regulation (EU) 2025/301 Art 5; AI Act
+Arts 50 and 113; and the AI Omnibus, Regulation (EU) 2026/1744, which leaves Art 50(4)
+unchanged. The Commission's AI Act page (updated 27 November 2026). The UK alert pages
+on GOV.UK. Each claim's rationale quotes the lines it rests on.
+
+**Left out.** US rows (FCC Wireless Emergency Alerts, FEMA IPAWS, HHS HIPAA) and
+Asia-Pacific: those sites refused scripted reading on 2026-12-15, and David chose to ship
+without them. The US appears only through claims already in the ledger (`bank-fraud-call-ftc`,
+`california-human-agent-law`, `ai-disclosure-laws`).
+
+**Deviations from the design, for David to keep or change:**
+1. Crisis Clock is 12 minutes, not 14, so the lesson adds up to 45.
+2. Check item p4 shows its draft in the prompt itself (a clinic update that asks for an
+   insurance number), so the check needs nothing else on the page.
+3. Reporting deadlines appear as a "Clock:" line in each event's answer, not as a
+   separate timeline.
+4. Students: the neighbour in floodwater is "Something you see", and the answer is to get
+   an adult to call the emergency number, or call it yourself if no adult is near. The
+   relief-payment scam says €200, since Riverbend is on the Danube.
+5. Two event kinds were added for clarity: "Notice in an app" and "Something you see".

@@ -16,7 +16,7 @@ const PARTS = ["task", "context", "constraints", "format"];
 const LEVELS = ["glance", "spot", "full"];
 const GAPS = ["stated", "vague", "missing"];
 // Each exercise type has its own rules; a lesson's concrete stage names its type.
-const EXERCISES = ["passage", "prompt-pair", "sign-offs", "classify", "screen", "audit", "judge", "thread", "chat", "respond", "inbox", "requests", "pause-call"];
+const EXERCISES = ["passage", "prompt-pair", "sign-offs", "classify", "screen", "audit", "judge", "thread", "chat", "respond", "inbox", "requests", "pause-call", "crisis-clock"];
 const VERDICTS = ["keep", "change", "stop"];
 const TOUCHES = ["dignity", "children", "relationships"];
 const WCAG_PRINCIPLES = ["Perceivable", "Operable", "Understandable", "Robust"];
@@ -147,7 +147,7 @@ describe.each(ready.map((l) => [l.n, l]))("ready lesson %i", (n, lesson) => {
   it("names a known exercise type, and a pictorial figure that fits it", () => {
     expect(EXERCISES).toContain(exerciseOf(lesson));
     const figure = lesson.stages.find((s) => s.kind === "pictorial").figure;
-    expect({ passage: ["confidence-grid", "check-scale", "overlap"], "prompt-pair": ["prompt-compare"], "sign-offs": ["sign-off"], classify: ["checklist"], screen: ["fix-first"], audit: ["contrast"], judge: ["control"], thread: ["pattern"], chat: ["gains"], respond: ["plan"], inbox: ["share"], requests: ["recover"], "pause-call": ["share"] }[exerciseOf(lesson)]).toContain(figure);
+    expect({ passage: ["confidence-grid", "check-scale", "overlap"], "prompt-pair": ["prompt-compare"], "sign-offs": ["sign-off"], classify: ["checklist"], screen: ["fix-first"], audit: ["contrast"], judge: ["control"], thread: ["pattern"], chat: ["gains"], respond: ["plan"], inbox: ["share"], requests: ["recover"], "pause-call": ["share"], "crisis-clock": ["board"] }[exerciseOf(lesson)]).toContain(figure);
   });
 
   describe.runIf(exerciseOf(lesson) === "passage")("concrete stage: passage", () => {
@@ -989,6 +989,114 @@ describe.each(ready.map((l) => [l.n, l]))("ready lesson %i", (n, lesson) => {
 
     it("puts each track's answer key under a ledger claim", () => {
       for (const t of TRACK_IDS) expect(CLAIMS).toHaveProperty(calls(t).claim);
+    });
+  });
+
+  describe.runIf(exerciseOf(lesson) === "crisis-clock")("concrete stage: crisis-clock", () => {
+    const concrete = lesson.stages.find((s) => s.kind === "concrete");
+    const pictorial = lesson.stages.find((s) => s.kind === "pictorial");
+    const clock = (t) => concrete.tracks[t].clock;
+    const mins = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
+
+    // The approved design: one storm, eight events in time order, each answered three ways.
+    it("has a context and eight events for every track, in time order, with a second time zone six hours behind", () => {
+      for (const t of TRACK_IDS) {
+        const c = clock(t);
+        expect(concrete.tracks[t]?.context, t).toBeTruthy();
+        expect(c.zones, t).toHaveLength(2);
+        expect(c.events, t).toHaveLength(8);
+        expect(new Set(c.events.map((e) => e.id)).size, t).toBe(8);
+        const times = c.events.map((e) => mins(e.time));
+        for (let i = 1; i < times.length; i++) expect(times[i], `${t} event ${i + 1}`).toBeGreaterThan(times[i - 1]);
+        for (const e of c.events) {
+          expect((mins(e.time) - mins(e.alt) + 1440) % 1440, `${t} ${e.id}`).toBe(360);
+          for (const f of ["from", "text", "why"]) expect(e[f], `${t} ${e.id} ${f}`).toBeTruthy();
+          expect(["alert", "call", "text", "system", "app", "seen", "draft"], `${t} ${e.id}`).toContain(e.kind);
+        }
+        expect(["planted", "captured"], t).toContain(c.provenance);
+        expect(c.model, t).toBeTruthy();
+        expect(c.whoAsk, t).toMatch(/\?$/);
+        expect(c.boardRows, t).toBeTruthy();
+      }
+    });
+
+    it("keys every event to a real option for all three questions, and uses every status", () => {
+      for (const t of TRACK_IDS) {
+        const c = clock(t);
+        for (const o of [...c.who, ...c.soon]) expect(o.id && o.label, t).toBeTruthy();
+        for (const w of c.who) expect(w.short, `${t} ${w.id}`).toBeTruthy();
+        expect(new Set(c.who.map((w) => w.id)).size, t).toBe(c.who.length);
+        for (const e of c.events) {
+          expect(["genuine", "fake", "broken"], `${t} ${e.id}`).toContain(e.key.real);
+          expect(c.who.map((w) => w.id), `${t} ${e.id}`).toContain(e.key.who);
+          expect(c.soon.map((s) => s.id), `${t} ${e.id}`).toContain(e.key.soon);
+        }
+        expect(new Set(c.events.map((e) => e.key.real)), t).toEqual(new Set(["genuine", "fake", "broken"]));
+        expect(new Set(c.events.map((e) => e.key.who)).size, t).toBeGreaterThan(2);
+        expect(new Set(c.events.map((e) => e.key.soon)).size, t).toBeGreaterThan(1);
+      }
+    });
+
+    it("doesn't let one track's answers be copied to another", () => {
+      const orders = TRACK_IDS.map((t) => clock(t).events.map((e) => `${e.key.real}/${e.key.soon}`).join());
+      expect(new Set(orders).size).toBe(TRACK_IDS.length);
+    });
+
+    // E4.1: the storm starts with a real public alert that asks for nothing.
+    it("opens with a genuine public alert that asks for nothing", () => {
+      for (const t of TRACK_IDS) {
+        const first = clock(t).events[0];
+        expect([first.kind, first.key.real], t).toEqual(["alert", "genuine"]);
+        expect(first.text, t).not.toMatch(/reply|confirm|enter|tap here|password|number/i);
+      }
+    });
+
+    // E4.4: every track ends on an AI-written draft for the public that breaks a rule.
+    it("ends on an AI-written public draft that breaks a rule", () => {
+      for (const t of TRACK_IDS) {
+        const last = clock(t).events.at(-1);
+        expect([last.kind, last.key.real], t).toEqual(["draft", "broken"]);
+        expect(last.from, t).toMatch(/\bAI\b/);
+      }
+    });
+
+    // E4.2: a fake is never answered by replying to it.
+    it("never makes replying to the sender the answer for a fake", () => {
+      for (const t of TRACK_IDS) for (const e of clock(t).events.filter((e) => e.key.real === "fake")) expect(e.key.who, `${t} ${e.id}`).not.toBe("sender");
+    });
+
+    // The deadlines a learner meets are the ones the claims set out.
+    it("names a reporting deadline only where a cited rule sets one", () => {
+      const all = TRACK_IDS.flatMap((t) => clock(t).events.filter((e) => e.clock).map((e) => e.clock)).join(" ");
+      expect(all).toMatch(/72 hours/);
+      expect(all).toMatch(/4 hours/);
+      expect(all).toMatch(/24 hours/);
+      for (const t of TRACK_IDS) for (const e of clock(t).events) if (e.clock) expect(e.clock, `${t} ${e.id}`).toMatch(/\d+ hours/);
+    });
+
+    // Safeguarding (docs/student-safety.md): the learner's own phone, nobody makes a call, a trusted adult first.
+    it("keeps students to their own phone, with a trusted adult in every answer but a real emergency", () => {
+      expect(concrete.tracks.students.context).toMatch(/your own phone/);
+      expect(concrete.tracks.students.context).toMatch(/Nobody makes a call/);
+      const c = clock("students");
+      for (const e of c.events) {
+        if (e.key.who === "emergency") {
+          expect(e.key.real, e.id).toBe("genuine");
+          expect(e.why, e.id).toMatch(/adult/);
+        } else {
+          expect(c.who.find((w) => w.id === e.key.who).label, e.id).toMatch(/trusted adult/);
+          expect(e.why, e.id).toMatch(/trusted adult/);
+        }
+      }
+    });
+
+    it("builds the coordination board from the clock, with nothing new to key", () => {
+      expect(pictorial.figure).toBe("board");
+      expect(pictorial.targets).toContain("E4.3");
+    });
+
+    it("puts each track's answer key under a ledger claim", () => {
+      for (const t of TRACK_IDS) expect(CLAIMS).toHaveProperty(clock(t).claim);
     });
   });
 
