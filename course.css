@@ -247,6 +247,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:var(--fs-xl);color:var(--i
 /* Room between the waves and what sits inside them. */
 #essentials.band > h2{padding-top:16px}
 #essentials.band .cards{margin-bottom:32px}
+/* The four essentials sit in a 2 x 2 box, never three and one; one column on a phone. */
+@media (min-width:640px){#essentials.band .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* A layer wider than the page column must never cause a sideways scroll. */
 body[data-page="hub"]{overflow-x:clip}
 #essentials.band h2{color:var(--on-dark)}
