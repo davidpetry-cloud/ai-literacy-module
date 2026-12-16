@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { modelName, renderHub, renderLesson, STATUS_LABEL, PARTS, INVENTED, LEVELS, SIGNOFF_LABEL, signoffStatus, signoffTimeline, ERROR_LABEL, KINDS, checklistStatus, runChecklist, PRINCIPLE_LABEL, fixOrder, AUDIT_LABEL, checkContrast, contrastRatio, nearestPassing, parseHex, buildSearchIndex, searchCourse, highlight, searchStatus, VERDICT_LABEL, overlapMean, overlapPick, THREAD_LABEL, PATTERN_LABEL, MOVE_LABEL, RESPONSE_LABEL, planStatus, planFor, INBOX_LABEL, SIGN_LABEL, SHARE_LABEL, shareStatus, shareGrid, CALL_KIND, pauseVerdict, REQUEST_LABEL, LOOK_LABEL, recoverStatus, recoverMoveText, placesText, calendarDay, lessonNav, renderSources, sortedSources, apaHtml } from "../lesson-core.js";
+import { BRAND_LINES, modelName, renderHub, renderLesson, STATUS_LABEL, PARTS, INVENTED, LEVELS, SIGNOFF_LABEL, signoffStatus, signoffTimeline, ERROR_LABEL, KINDS, checklistStatus, runChecklist, PRINCIPLE_LABEL, fixOrder, AUDIT_LABEL, checkContrast, contrastRatio, nearestPassing, parseHex, buildSearchIndex, searchCourse, highlight, searchStatus, VERDICT_LABEL, overlapMean, overlapPick, THREAD_LABEL, PATTERN_LABEL, MOVE_LABEL, RESPONSE_LABEL, planStatus, planFor, INBOX_LABEL, SIGN_LABEL, SHARE_LABEL, shareStatus, shareGrid, CALL_KIND, pauseVerdict, REQUEST_LABEL, LOOK_LABEL, recoverStatus, recoverMoveText, placesText, calendarDay, lessonNav, renderSources, sortedSources, apaHtml } from "../lesson-core.js";
 import { COURSE, TRACK_IDS, getLesson, EVALUATION, lessonLabel, mainLessons, essentials, GROUPS } from "../course.js";
 import { CLAIMS } from "../claims.js";
 
@@ -30,35 +30,39 @@ describe("authorship", () => {
     }
   });
 
-  // David, 2026-12-16: the footer's mark also sits to the left of the title on every page. It is the still image
-  // (moving art at the top would compete with reading), and decoration only, so its alt is empty: the footer
-  // already describes the picture, and screen readers would otherwise hear it twice.
-  it("puts the still mark, with empty alt text, in a row with the title, on the hub, a lesson and the sources page", () => {
+  // David, 2026-12-16: the footer's mark and its two lines also sit together at the top of every page, as a small
+  // lockup above the title. The still image only (moving art at the top would compete with reading); its alt is
+  // empty because the words beside it carry the meaning. The words match the footer's, so the two never drift apart.
+  it("puts the mark and the footer's two lines together, first in the header of the hub, a lesson and the sources page", () => {
     const hub = page("index.html");
     renderHub(hub);
     const sources = page("sources.html");
     renderSources(sources);
     const missing = lessonDoc(TRACK_IDS[0], getLesson(99));
     for (const doc of [hub, sources, lessonDoc(TRACK_IDS[0]), lessonDoc(TRACK_IDS[0], essentials()[0]), missing]) {
-      const marks = doc.querySelectorAll("#top .brand-mark");
-      expect(marks).toHaveLength(1);
-      // Mark first, then the page's h1, in one row, so the two line up (the mark is as tall as the title's first line).
-      expect(marks[0].parentElement.className).toBe("title-row");
-      expect(marks[0].nextElementSibling.tagName).toBe("H1");
+      const brand = doc.querySelectorAll("#top .brand");
+      expect(brand).toHaveLength(1);
+      expect(doc.querySelector("#top").firstElementChild).toBe(brand[0]);
+      const img = brand[0].querySelector("img.brand-mark");
+      expect(img.getAttribute("src")).toBe("mark/shared-world-still.svg");
+      expect(img.getAttribute("alt")).toBe("");
+      expect(brand[0].querySelector("p b").textContent).toBe("We're wired to look out for each other.");
+      expect(brand[0].querySelector("p i").textContent).toBe("Human by nature, kind by choice.");
       expect(doc.querySelectorAll("#top h1")).toHaveLength(1);
-      expect(marks[0].getAttribute("src")).toBe("mark/shared-world-still.svg");
-      expect(marks[0].getAttribute("alt")).toBe("");
-      expect(doc.querySelectorAll("img").length).toBeGreaterThan(0);
     }
   });
 
-  it("keeps the home page's static header, shown before the script runs, in step with the rendered one", () => {
+  it("says the same two lines in every page's footer as in its header lockup", () => {
+    for (const name of ["index.html", "lesson.html", "sources.html"]) {
+      const doc = page(name);
+      const foot = doc.querySelector("footer .kind p");
+      expect(foot.querySelector("b").textContent, name).toBe(BRAND_LINES[0]);
+      expect(foot.querySelector("i").textContent, name).toBe(BRAND_LINES[1]);
+    }
     const hub = page("index.html");
-    const staticMark = hub.querySelector("#top .brand-mark");
-    expect(staticMark.getAttribute("src")).toBe("mark/shared-world-still.svg");
-    expect(staticMark.getAttribute("alt")).toBe("");
-    expect(staticMark.parentElement.className).toBe("title-row");
-    expect(staticMark.nextElementSibling.tagName).toBe("H1");
+    expect(hub.querySelector("#top .brand p b").textContent).toBe(BRAND_LINES[0]);
+    expect(hub.querySelector("#top").firstElementChild.className).toBe("brand");
+    expect(hub.querySelector("#top .brand img").getAttribute("alt")).toBe("");
   });
 
   it("carries a copyright line in every page's footer", () => {

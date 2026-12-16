@@ -153,12 +153,13 @@ a{color:var(--ink-2)}
 /* Wide screens: the track picker sits beside the title instead of under it, so the lesson starts higher. */
 .top #top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:start}
 .top #top > *{grid-column:1}
-/* The mark is decoration (empty alt), as tall as the title's first line so it lines up with the type at any text size. */
-.title-row{display:flex;align-items:flex-start;gap:16px}
-.title-row .brand-mark{flex:none;display:block;height:calc(var(--fs-display) * var(--lh-display));width:auto;aspect-ratio:3 / 2;border-radius:var(--r-md)}
-.title-row h1{min-width:0}
-.eyebrow + .title-row{margin-top:8px}
-.top #top > .tracks{grid-column:2;grid-row:1 / span 4;flex-direction:column;flex-wrap:nowrap;gap:0}
+/* The brand lockup: the footer's mark and its two lines, small, above the title. The mark is decoration (empty alt);
+   the words beside it say it. */
+.brand{display:flex;align-items:center;gap:16px;margin:0 0 16px}
+.brand-mark{flex:none;display:block;width:66px;height:44px;border-radius:var(--r-md)}
+.brand p{margin:0;font-family:var(--sans);font-size:var(--fs-sm);line-height:var(--lh-body);color:var(--header-sub)}
+.brand b{color:var(--on-dark)}
+.top #top > .tracks{grid-column:2;grid-row:1 / span 5;flex-direction:column;flex-wrap:nowrap;gap:0}
 
 /* Room under the header. main also has .wrap, whose padding shorthand would win over a plain
    main rule (a class beats an element) and leave the content touching the header. */
