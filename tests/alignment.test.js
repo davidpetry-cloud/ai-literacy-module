@@ -999,13 +999,14 @@ describe.each(ready.map((l) => [l.n, l]))("ready lesson %i", (n, lesson) => {
     const mins = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
 
     // The approved design: one storm, eight events in time order, each answered three ways.
-    it("has a context and eight events for every track, in time order, with a second time zone six hours behind", () => {
+    it("has a context and eight events for every track (nine for professionals, with a Tokyo-office fake), in time order, with a second time zone six hours behind", () => {
       for (const t of TRACK_IDS) {
         const c = clock(t);
         expect(concrete.tracks[t]?.context, t).toBeTruthy();
         expect(c.zones, t).toHaveLength(2);
-        expect(c.events, t).toHaveLength(8);
-        expect(new Set(c.events.map((e) => e.id)).size, t).toBe(8);
+        const expected = t === "professionals" ? 9 : 8;
+        expect(c.events, t).toHaveLength(expected);
+        expect(new Set(c.events.map((e) => e.id)).size, t).toBe(expected);
         const times = c.events.map((e) => mins(e.time));
         for (let i = 1; i < times.length; i++) expect(times[i], `${t} event ${i + 1}`).toBeGreaterThan(times[i - 1]);
         for (const e of c.events) {
@@ -1035,6 +1036,19 @@ describe.each(ready.map((l) => [l.n, l]))("ready lesson %i", (n, lesson) => {
         expect(new Set(c.events.map((e) => e.key.who)).size, t).toBeGreaterThan(2);
         expect(new Set(c.events.map((e) => e.key.soon)).size, t).toBeGreaterThan(1);
       }
+    });
+
+    // The Tokyo event (2026-12-16): a fake earthquake warning, sourced to JMA (jma-fake-eew), professionals only.
+    it("adds a Tokyo-office fake earthquake warning to the professionals track only", () => {
+      const ev = clock("professionals").events.find((e) => e.id === "tokyo-warning");
+      expect(ev.key).toEqual({ real: "fake", who: "tokyo", soon: "now" });
+      expect(ev.from).toMatch(/18:00 in Tokyo/);
+      expect(ev.time).toBe("10:00");
+      expect(clock("professionals").who.map((w) => w.id)).toContain("tokyo");
+      expect(ev.text).toMatch(/link/);
+      expect(ev.why).toMatch(/Japan's weather agency/);
+      expect(CLAIMS["jma-fake-eew"]).toBeTruthy();
+      for (const t of ["educators", "students"]) expect(clock(t).events.some((e) => e.id === "tokyo-warning"), t).toBe(false);
     });
 
     it("doesn't let one track's answers be copied to another", () => {

@@ -232,7 +232,7 @@ There is also one answer-key claim per track for the Crisis Clock (three in all)
 2. **Setting:** a fictional Danube city. No real agency, bank or clinic is shown making a
    call.
 3. **Asia-Pacific later:** the first build covers the EU, US (federal and states) and UK.
-   Event 8 and Japan's timestamps join once those claims are attested.
+   Event 8 (Tokyo) was added on 2026-12-16 at David's request, with its claim still proposed.
 4. **Colour:** storm slate, a deep blue-grey kept clear of Essentials 1's cobalt slate
    and Lessons 6–8's steely blue. Both themes' values are chosen and contrast-tested at
    registration (`--l16`, `--f16`).
@@ -295,15 +295,18 @@ date from 2008 and 2014 but JMA's current page (updated 2026-12-15) still lists 
 Designation 2026 (banks, telecoms, and social media, search and messaging services), read on
 the Federal Register of Legislation; most duties apply from 31 March 2027.
 
-**Left out.** Event 8 stays as built: no Tokyo-office event was added to the clock. No
-Australian alert claim: Scamwatch and the Emergency Alert site refused scripted reading.
-One US state row added (2026-12-16): `colorado-chatbot-disclosure` (HB26-1263, read on
-leg.colorado.gov). Colorado's 2024 AI Act (SB24-205) no longer stands: SB26-189 repealed and
-reenacted it as rules for automated decisions in hiring, lending, housing and the like, from
-1 January 2027, so it has no row (it is not an emergency rule). HB26-1263 leaves out customer
-service bots, so it does not match event 4. Utah and California were already covered
-(`ai-disclosure-laws`, `california-human-agent-law`). Not checked: how the two Colorado Acts
-fit together, and enforcement of HB26-1263.
+**Tokyo-office event (added 2026-12-16, at David's request).** Professionals track only, event 8
+of 9, between the New York event and the AI-drafted update: staff at the Tokyo office get a
+message with a link, styled as an earthquake early warning, that asks them to verify an
+account. Answer: fake, Tokyo office, now. It rests on `jma-fake-eew` (JMA says such messages
+have nothing to do with it and not to open their links) and `jma-eew-seconds` (the real routes:
+TV, radio, local loudspeakers and phones). The design said it would join once those claims were
+attested; they are still Proposed, so a reviewer should check them. The clock keeps its two
+zones (Riverbend and New York); the Tokyo time (18:00) is in the event's own line, not a third
+zone. The educators and students tracks keep eight events.
+
+**Left out.** No Australian alert claim: Scamwatch and the Emergency Alert site refused scripted
+reading. No third time zone on the clock.
 
 **Deviations from the design, for David to keep or change:**
 1. Crisis Clock is 12 minutes, not 14, so the lesson adds up to 45.
