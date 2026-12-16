@@ -241,7 +241,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:var(--fs-xl);color:var(--i
 .lesson-row .meta{font-size:var(--fs-sm);color:var(--muted)}
 .lesson-row h3{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere;font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;margin:0 0 4px;line-height:var(--lh-heading);letter-spacing:-.01em;text-wrap:balance}
 .lesson-row h3 a{color:var(--ink);text-decoration-color:color-mix(in oklch,var(--lc,var(--edge)) 60%,transparent);text-underline-offset:4px}
-.row-main > p:not(.row-top){flex:1 0 100%;margin:0;max-width:var(--measure);color:var(--muted);font-size:var(--fs-sm)}
+.row-main > p:not(.row-top){flex:1 0 100%;margin:0;max-width:var(--measure);color:var(--muted);font-size:var(--fs-base)}
 .row-foot{display:flex;align-items:center;gap:16px;margin:0;padding:12px 24px 12px 0}
 .row-foot .status{align-self:center}
 .lesson-row h3 a::after{content:"";position:absolute;inset:0}
