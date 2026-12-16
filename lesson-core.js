@@ -2006,7 +2006,9 @@ const GO = `<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" focusab
 
 // The footer's mark, small, to the left of every page's title (David, 2026-12-16). The still image only: moving
 // art at the top would compete with reading, and the footer already describes the picture, so alt is empty.
+// It sits in a row with the title and is as tall as the title's first line, so the two line up at any text size.
 export const BRAND_MARK = `<img class="brand-mark" src="mark/shared-world-still.svg" width="75" height="50" alt="">`;
+const titleRow = (h1) => `<div class="title-row">${BRAND_MARK}${h1}</div>`;
 
 export function renderHub(doc, { track = TRACK_IDS[0], now: clock = new Date(), query = "", onQuery } = {}) {
   const now = calendarDay(clock);
@@ -2014,8 +2016,7 @@ export function renderHub(doc, { track = TRACK_IDS[0], now: clock = new Date(), 
   const readyCount = mainLessons().filter((l) => l.ready).length;
 
   doc.querySelector("#top").innerHTML = `
-    ${BRAND_MARK}
-    <h1>${esc(COURSE.title)}</h1>
+    ${titleRow(`<h1>${esc(COURSE.title)}</h1>`)}
     <p class="sub"><b>${esc(COURSE.tagline)}</b> ${esc(COURSE.framing)}</p>
     <div class="facts">
       ${readyCount === mainLessons().length ? `<span><b>${mainLessons().length}</b> lessons</span>` : `<span><b>${readyCount}</b> of ${mainLessons().length} lessons ready</span>`}
@@ -2144,8 +2145,7 @@ const sourceItem = (s, ctx = "") =>
 
 export function renderSources(doc) {
   doc.querySelector("#top").innerHTML = `
-    ${BRAND_MARK}
-    <h1>Sources</h1>
+    ${titleRow("<h1>Sources</h1>")}
     <p class="sub">Every source this course cites, in APA style (7th edition), with the lessons that use it.</p>`;
   const list = sortedSources();
   const byLesson = COURSE.lessons
@@ -2189,7 +2189,7 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   if (!lesson || !lesson.ready) {
     delete header.dataset.lesson;
     doc.title = `Lesson not available — ${COURSE.title}`;
-    top.innerHTML = `${BRAND_MARK}<h1>Lesson not available</h1>`;
+    top.innerHTML = titleRow("<h1>Lesson not available</h1>");
     content.innerHTML = `<p>${lesson ? `${esc(lessonLabel(lesson))} is still in design.` : "There is no lesson with that number."} <a href="index.html">Back to the course overview</a>.</p>`;
     side.innerHTML = "";
     return;
@@ -2218,9 +2218,8 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   doc.title = `${lessonLabel(lesson)}: ${lesson.title} — ${COURSE.title}`;
   doc.querySelector("#back")?.setAttribute("href", `index.html?track=${track}`);
   top.innerHTML = `
-    ${BRAND_MARK}
     <p class="eyebrow"><span class="lesson-no">${esc(lessonLabel(lesson))}</span> ${esc(TRACKS[track].label)}</p>
-    <h1>${esc(lesson.title)}</h1>
+    ${titleRow(`<h1>${esc(lesson.title)}</h1>`)}
     <p class="sub">${esc(lesson.framing)}</p>
     <div class="facts">
       <span><b>${COURSE.minutes}</b> minutes</span>

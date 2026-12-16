@@ -33,7 +33,7 @@ describe("authorship", () => {
   // David, 2026-12-16: the footer's mark also sits to the left of the title on every page. It is the still image
   // (moving art at the top would compete with reading), and decoration only, so its alt is empty: the footer
   // already describes the picture, and screen readers would otherwise hear it twice.
-  it("puts the still mark, with empty alt text, first in the header of the hub, a lesson and the sources page", () => {
+  it("puts the still mark, with empty alt text, in a row with the title, on the hub, a lesson and the sources page", () => {
     const hub = page("index.html");
     renderHub(hub);
     const sources = page("sources.html");
@@ -42,7 +42,10 @@ describe("authorship", () => {
     for (const doc of [hub, sources, lessonDoc(TRACK_IDS[0]), lessonDoc(TRACK_IDS[0], essentials()[0]), missing]) {
       const marks = doc.querySelectorAll("#top .brand-mark");
       expect(marks).toHaveLength(1);
-      expect(doc.querySelector("#top").firstElementChild).toBe(marks[0]);
+      // Mark first, then the page's h1, in one row, so the two line up (the mark is as tall as the title's first line).
+      expect(marks[0].parentElement.className).toBe("title-row");
+      expect(marks[0].nextElementSibling.tagName).toBe("H1");
+      expect(doc.querySelectorAll("#top h1")).toHaveLength(1);
       expect(marks[0].getAttribute("src")).toBe("mark/shared-world-still.svg");
       expect(marks[0].getAttribute("alt")).toBe("");
       expect(doc.querySelectorAll("img").length).toBeGreaterThan(0);
@@ -54,7 +57,8 @@ describe("authorship", () => {
     const staticMark = hub.querySelector("#top .brand-mark");
     expect(staticMark.getAttribute("src")).toBe("mark/shared-world-still.svg");
     expect(staticMark.getAttribute("alt")).toBe("");
-    expect(hub.querySelector("#top").firstElementChild).toBe(staticMark);
+    expect(staticMark.parentElement.className).toBe("title-row");
+    expect(staticMark.nextElementSibling.tagName).toBe("H1");
   });
 
   it("carries a copyright line in every page's footer", () => {
