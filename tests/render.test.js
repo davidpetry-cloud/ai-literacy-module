@@ -45,8 +45,8 @@ describe("hub", () => {
   const hubOrder = () => [...essentials(), ...mainLessons()];
 
   it("lists every lesson and links only the ready ones", () => {
-    expect(doc.querySelectorAll(".card")).toHaveLength(COURSE.lessons.length);
-    const links = [...doc.querySelectorAll(".card h3 a")].map((a) => a.getAttribute("href"));
+    expect(doc.querySelectorAll(".card, .lesson-row")).toHaveLength(COURSE.lessons.length);
+    const links = [...doc.querySelectorAll(".card h3 a, .lesson-row h3 a")].map((a) => a.getAttribute("href"));
     const ready = hubOrder().filter((l) => l.ready).map((l) => `lesson.html?n=${l.n}&track=${TRACK_IDS[0]}`);
     expect(links).toEqual(ready);
   });
@@ -64,7 +64,7 @@ describe("hub", () => {
     expect(groups.map((g) => g.dataset.group)).toEqual(GROUPS.map((g) => g.id));
     groups.forEach((g, i) => {
       expect(g.querySelector(".group-label b").textContent).toBe(GROUPS[i].name);
-      expect([...g.querySelectorAll(".card")].map((c) => Number(c.dataset.lesson))).toEqual(GROUPS[i].lessons);
+      expect([...g.querySelectorAll(".lesson-list > .lesson-row")].map((c) => Number(c.dataset.lesson))).toEqual(GROUPS[i].lessons);
     });
   });
 
@@ -1337,7 +1337,7 @@ describe("lesson number badges (consistency, 2026-10-05)", () => {
   it("gives each ready card exactly one link, and none to a lesson still in design", () => {
     const hub = page("index.html");
     renderHub(hub);
-    for (const card of hub.querySelectorAll(".card")) {
+    for (const card of hub.querySelectorAll(".card, .lesson-row")) {
       const ready = COURSE.lessons.find((l) => String(l.n) === card.dataset.lesson).ready;
       expect(card.querySelectorAll("a"), `lesson ${card.dataset.lesson}`).toHaveLength(ready ? 1 : 0);
     }
@@ -1346,16 +1346,16 @@ describe("lesson number badges (consistency, 2026-10-05)", () => {
   it("shows each hub card's number as the same coloured badge used on lesson pages", () => {
     const hub = page("index.html");
     renderHub(hub);
-    for (const card of hub.querySelectorAll(".card")) {
-      expect(card.querySelector(".card-top .lesson-no").textContent).toBe(lessonLabel(getLesson(Number(card.dataset.lesson))));
-      expect(card.querySelector(".card-top .meta").textContent).toBe(`${getLesson(Number(card.dataset.lesson)).objectives.length} objectives`);
+    for (const card of hub.querySelectorAll(".card, .lesson-row")) {
+      expect(card.querySelector(".card-top .lesson-no, .row-top .lesson-no").textContent).toBe(lessonLabel(getLesson(Number(card.dataset.lesson))));
+      expect(card.querySelector(".card-top .meta, .row-top .meta").textContent).toBe(`${getLesson(Number(card.dataset.lesson)).objectives.length} objectives`);
     }
     expect(lessonDoc(TRACK_IDS[0]).querySelector(".top .lesson-no")).not.toBeNull();
   });
 
   // David, 2026-10-21: a coloured band with the number large and its theme's shapes, so a theme reads by shape
   // as well as colour. The band is hidden from screen readers, because the chip and title already say it all.
-  it("tops each hub card with a hidden band: its number, and one shape family per theme", () => {
+  it("tops each Essentials card with a hidden band: its number and its shapes", () => {
     const hub = page("index.html");
     renderHub(hub);
     const shapes = {};
@@ -1371,9 +1371,30 @@ describe("lesson number badges (consistency, 2026-10-05)", () => {
       // A small arrow on built cards only; it is decoration, so the title stays the card's one link.
       expect(card.querySelectorAll(".card-foot .go")).toHaveLength(l.ready ? 1 : 0);
     }
-    // The same shapes across a theme, and different shapes between themes.
+    // The same shapes on every Essentials card.
     for (const set of Object.values(shapes)) expect(set.size).toBe(1);
-    expect(new Set(Object.values(shapes).map((set) => [...set][0])).size).toBe(Object.keys(shapes).length);
+  });
+
+  // David, 2026-12-16: lessons are a numbered list of rows, so they read as the course in order and the
+  // Essentials stay the featured cards. Each row has a hidden number tab in its own colour, one link and no shapes.
+  it("lists the lessons as rows in an ordered list, each with a hidden number tab, one link and no shapes", () => {
+    const hub = page("index.html");
+    renderHub(hub);
+    expect(hub.querySelectorAll("#lessons .cards, #lessons .card")).toHaveLength(0);
+    expect(hub.querySelectorAll("#lessons .lesson-group")).toHaveLength(GROUPS.length);
+    for (const list of hub.querySelectorAll("#lessons .lesson-group > ol.lesson-list")) expect(list.children.length).toBeGreaterThan(0);
+    for (const row of hub.querySelectorAll("#lessons .lesson-row")) {
+      const l = getLesson(Number(row.dataset.lesson));
+      const num = row.querySelector(":scope > .row-num");
+      expect(num.getAttribute("aria-hidden")).toBe("true");
+      expect(num.textContent).toBe(String(l.n).padStart(2, "0"));
+      expect(row.querySelector(".motif")).toBeNull();
+      expect(row.querySelector("h3").textContent).toBe(l.title);
+      expect(row.querySelector(".row-main p:not(.row-top)").textContent).toBe(l.framing);
+      expect(row.querySelector(".row-foot .status").textContent).toBe(l.ready ? "Ready" : "In design");
+      expect(row.querySelectorAll(".row-foot .go")).toHaveLength(l.ready ? 1 : 0);
+      expect(row.classList.contains("pending")).toBe(!l.ready);
+    }
   });
 });
 
@@ -1381,7 +1402,7 @@ describe("essentials (David, 2026-10-05)", () => {
   it("keeps essentials out of the numbered lessons, in their own hub section", () => {
     const hub = page("index.html");
     renderHub(hub);
-    const inLessons = [...hub.querySelectorAll("#lessons .card")].map((c) => Number(c.dataset.lesson));
+    const inLessons = [...hub.querySelectorAll("#lessons .lesson-row")].map((c) => Number(c.dataset.lesson));
     const inEssentials = [...hub.querySelectorAll("#essentials .card")].map((c) => Number(c.dataset.lesson));
     expect(inLessons).toEqual(mainLessons().map((l) => l.n));
     expect(inEssentials).toEqual(essentials().map((l) => l.n));
@@ -2304,7 +2325,7 @@ describe("lesson colours", () => {
   it("tags every hub card and the lesson header with its lesson number", () => {
     const hub = page("index.html");
     renderHub(hub);
-    expect([...hub.querySelectorAll(".card")].map((c) => c.dataset.lesson)).toEqual([...essentials(), ...mainLessons()].map((l) => String(l.n)));
+    expect([...hub.querySelectorAll(".card, .lesson-row")].map((c) => c.dataset.lesson)).toEqual([...essentials(), ...mainLessons()].map((l) => String(l.n)));
     const doc = lessonDoc(TRACK_IDS[0]);
     expect(doc.querySelector("header.top").dataset.lesson).toBe("1");
     expect(doc.querySelector(".lesson-no").textContent).toBe("Lesson 1");
