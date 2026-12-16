@@ -2004,7 +2004,8 @@ export function motif(id) {
 }
 const GO = `<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 11L11 5M6 5H11V10"/></svg></span>`;
 
-// The footer's mark and its two lines, as one small lockup at the top of every page (David, 2026-12-16). The still
+// The footer's mark and its two lines, as one small lockup at the top of the home and lesson pages (David,
+// 2026-12-16; not the Sources page, which is already full of content). The still
 // image only: moving art at the top would compete with reading. Its alt is empty because the words beside it
 // carry the meaning, and the footer describes the picture in full. The words match the footer's, word for word.
 export const BRAND_LINES = ["We're wired to look out for each other.", "Human by nature, kind by choice."];
@@ -2146,7 +2147,6 @@ const sourceItem = (s, ctx = "") =>
 
 export function renderSources(doc) {
   doc.querySelector("#top").innerHTML = `
-    ${BRAND_MARK}
     <h1>Sources</h1>
     <p class="sub">Every source this course cites, in APA style (7th edition), with the lessons that use it.</p>`;
   const list = sortedSources();

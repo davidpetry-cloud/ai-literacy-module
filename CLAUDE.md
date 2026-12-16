@@ -29,7 +29,7 @@ sources.html       the Sources page: the APA reference list, linked from every f
 course.css         tokens, fonts, header and themes from Singapore Math; status colours from live-sound-eq-sop
 theme-toggle.js    light/dark toggle, loaded in <head> before first paint
 fonts/             self-hosted Lexend + Fraunces (OFL); no third-party font requests
-mark/              footer mark: shared-world.svg (animated, home page only, with a Pause/Play button from kind.js; the still image is served under reduce motion) and shared-world-still.svg The still image is also shown small, with empty alt text, beside the same two lines of text in a lockup above the title on every page (David, 2026-12-16): `BRAND_MARK` and `BRAND_LINES` in `lesson-core.js`, plus the static header in `index.html`. A test keeps the header's words the same as the footer's.
+mark/              footer mark: shared-world.svg (animated, home page only, with a Pause/Play button from kind.js; the still image is served under reduce motion) and shared-world-still.svg The still image is also shown small, with empty alt text, beside the same two lines of text in a lockup above the title on the home and lesson pages, not the Sources page (David, 2026-12-16): `BRAND_MARK` and `BRAND_LINES` in `lesson-core.js`, plus the static header in `index.html`. A test keeps the header's words the same as the footer's.
 vendor/            the attestation-ledger engine, hosted with the site so pages make no third-party requests
 tests/             alignment · governance · render · ui · readability · attest
 scripts/attest.mjs   the attestation desk (`npm run attest`): David runs it; a private page on 127.0.0.1:8091 (attest-desk.js/.css); rules in attest-core.mjs

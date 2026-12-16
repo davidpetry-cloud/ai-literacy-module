@@ -30,16 +30,19 @@ describe("authorship", () => {
     }
   });
 
-  // David, 2026-12-16: the footer's mark and its two lines also sit together at the top of every page, as a small
-  // lockup above the title. The still image only (moving art at the top would compete with reading); its alt is
+  // David, 2026-12-16: the footer's mark and its two lines also sit together at the top of the home and lesson pages,
+  // as a small lockup above the title. The still image only (moving art at the top would compete with reading); its alt is
   // empty because the words beside it carry the meaning. The words match the footer's, so the two never drift apart.
-  it("puts the mark and the footer's two lines together, first in the header of the hub, a lesson and the sources page", () => {
+  it("puts the mark and the footer's two lines together, first in the header of the hub and of a lesson, and not on the sources page", () => {
     const hub = page("index.html");
     renderHub(hub);
     const sources = page("sources.html");
     renderSources(sources);
     const missing = lessonDoc(TRACK_IDS[0], getLesson(99));
-    for (const doc of [hub, sources, lessonDoc(TRACK_IDS[0]), lessonDoc(TRACK_IDS[0], essentials()[0]), missing]) {
+    // David, 2026-12-16: the Sources page is already full of content, so its header stays plain.
+    expect(sources.querySelectorAll("#top .brand")).toHaveLength(0);
+    expect(sources.querySelector("#top").firstElementChild.tagName).toBe("H1");
+    for (const doc of [hub, lessonDoc(TRACK_IDS[0]), lessonDoc(TRACK_IDS[0], essentials()[0]), missing]) {
       const brand = doc.querySelectorAll("#top .brand");
       expect(brand).toHaveLength(1);
       expect(doc.querySelector("#top").firstElementChild).toBe(brand[0]);
