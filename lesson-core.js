@@ -1962,9 +1962,12 @@ export function claimLessons() {
 
 /** The ledger, one collapsed group per lesson, so a reviewer can work through one lesson at a time (progressive disclosure).
  *  Each claim sits under the first lesson that uses it, and says where else it is used. */
+/** Essentials first, then the numbered lessons: the same order as the hub (David, 2026-12-16). */
+const ledgerOrder = () => [...essentials(), ...mainLessons()];
+
 function claimGroups(now) {
   const uses = claimLessons();
-  return COURSE.lessons
+  return ledgerOrder()
     .map((l) => {
       const ids = Object.keys(CLAIMS).filter((id) => uses[id]?.[0] === l.n);
       if (!ids.length) return "";
@@ -2150,7 +2153,7 @@ export function renderSources(doc) {
     <h1>Sources</h1>
     <p class="sub">Every source this course cites, in APA style (7th edition), with the lessons that use it.</p>`;
   const list = sortedSources();
-  const byLesson = COURSE.lessons
+  const byLesson = ledgerOrder()
     .filter((l) => l.ready)
     .map((l) => {
       const mine = list.filter((x) => x.lessons.includes(l.n));

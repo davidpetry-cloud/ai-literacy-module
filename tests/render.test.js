@@ -117,7 +117,10 @@ describe("hub", () => {
   it("groups the ledger by lesson, collapsed, each claim under the first lesson that uses it", () => {
     const groups = [...doc.querySelectorAll("details.claim-group")];
     // A lesson still in design cites no claims yet, so it has no group.
-    expect(groups.map((g) => g.dataset.lesson)).toEqual(COURSE.lessons.filter((l) => l.ready).map((l) => String(l.n)));
+    // Essentials come first, as on the hub, then the numbered lessons (David, 2026-12-16).
+    const inOrder = [...essentials(), ...mainLessons()].filter((l) => l.ready);
+    expect(groups.map((g) => g.dataset.lesson)).toEqual(inOrder.map((l) => String(l.n)));
+    expect(groups[0].querySelector("summary .lesson-no").textContent).toBe("Essentials 1");
     for (const g of groups) {
       expect(g.open, g.id).toBe(false);
       // The number sits beside the colour, and the count is in words.
@@ -1305,7 +1308,8 @@ describe("sources page", () => {
 
   it("groups the main sources by lesson, collapsed, for every ready lesson", () => {
     const groups = doc.querySelectorAll('section[aria-labelledby="by-lesson-h"] details.claim-group');
-    expect([...groups].map((g) => g.dataset.lesson)).toEqual(COURSE.lessons.filter((l) => l.ready).map((l) => String(l.n)));
+    const inOrder = [...essentials(), ...mainLessons()].filter((l) => l.ready);
+    expect([...groups].map((g) => g.dataset.lesson)).toEqual(inOrder.map((l) => String(l.n)));
     for (const g of groups) expect(g.open).toBe(false);
     expect(doc.querySelectorAll("#sources-lesson-10 ol.refs > li").length).toBeGreaterThan(10);
   });
@@ -2666,7 +2670,7 @@ describe.each(TRACK_IDS)("essentials 4, %s track", (track) => {
       expect(CLAIMS, id).toHaveProperty(id);
       expect(CLAIMS[id].attestation.source, id).toBe(CLAIMS[id].attestation.source === "practitioner" ? "practitioner" : "model");
     }
-    for (const id of ["real-alerts-never-ask", "public-warning-duty", "gdpr-health-special", "gdpr-breach-clock", "nis2-reporting", "dora-reporting", "ai-public-text-disclosure", clock.claim]) {
+    for (const id of ["real-alerts-never-ask", "wea-us", "public-warning-duty", "gdpr-health-special", "gdpr-breach-clock", "hipaa-breach-clock", "nis2-reporting", "dora-reporting", "ai-public-text-disclosure", clock.claim]) {
       expect(CLAIMS[id].attestation.source, id).toBe("model");
       expect(CLAIMS[id].attestation.by, id).toBeNull();
     }

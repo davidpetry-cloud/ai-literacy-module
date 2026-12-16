@@ -269,10 +269,24 @@ Arts 50 and 113; and the AI Omnibus, Regulation (EU) 2026/1744, which leaves Art
 unchanged. The Commission's AI Act page (updated 27 November 2026). The UK alert pages
 on GOV.UK. Each claim's rationale quotes the lines it rests on.
 
-**Left out.** US rows (FCC Wireless Emergency Alerts, FEMA IPAWS, HHS HIPAA) and
-Asia-Pacific: those sites refused scripted reading on 2026-12-15, and David chose to ship
-without them. The US appears only through claims already in the ledger (`bank-fraud-call-ftc`,
-`california-human-agent-law`, `ai-disclosure-laws`).
+**US rows (added 2026-12-16).** Two rows, two proposed claims, two sources. `wea-us`: the four
+Wireless Emergency Alert classes, that an alert may hold a link or phone number, and that
+phone companies may let customers switch off three classes but not the Presidential Alert
+(47 CFR 10.2, 10.280, 10.400 and 10.441). `hipaa-breach-clock`: HIPAA's 60-day limit to tell
+people about a breach, the same limit for a business partner reporting to the organisation,
+the notice to the US health department for 500 or more people, and media notice above 500
+in a State (45 CFR 164.404, 164.406, 164.408, 164.410 and 164.412). Both were read on the
+eCFR, the Government Publishing Office's electronic Code of Federal Regulations, current as
+of 2026-12-01; the FCC, FEMA, HHS and ready.gov pages still refused scripted reading, so the
+eCFR is the only US source opened. The existing "The US" row is now "The US: banks".
+No US line that real alerts never ask for details is made: the rules let an alert carry a
+link, and no readable official source says otherwise. Not opened: who counts as a covered
+entity (45 CFR 160.103), US state breach laws, and new US state AI-disclosure laws since
+Essentials 3. The ledger and the Sources page now list Essentials 1 to 4 first, as the hub does.
+
+**Left out.** Asia-Pacific (Japan's earthquake early warnings, Australia's Scamwatch): Scamwatch
+refused scripted reading on 2026-12-15, and David chose to ship without them. The US federal
+alert and breach rules are now in; US states are not.
 
 **Deviations from the design, for David to keep or change:**
 1. Crisis Clock is 12 minutes, not 14, so the lesson adds up to 45.

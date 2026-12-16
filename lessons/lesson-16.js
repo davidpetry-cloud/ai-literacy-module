@@ -480,10 +480,12 @@ export default {
       targets: ["E4.1", "E4.4"],
       principles: [
         "real-alerts-never-ask",
+        "wea-us",
         "public-warning-duty",
         "bank-fraud-call-ftc",
         "gdpr-health-special",
         "gdpr-breach-clock",
+        "hipaa-breach-clock",
         "dora-reporting",
         "nis2-reporting",
         "ai-disclosure-laws",
@@ -500,7 +502,9 @@ export default {
             ["The EU: banks", "A major IT problem must be reported within 4 hours of calling it major, and within 24 hours of finding out at most. Clients must be told if their money is affected."],
             ["The EU: clinics and other key services", "Larger ones send an early warning within 24 hours, a report within 72 hours, and a final report within a month."],
             ["The EU: AI", "An AI that talks with you must say it's an AI. AI-written text that informs the public must say so, unless a person checked it and takes responsibility."],
-            ["The US", "No real bank fraud team asks for a code, or tells you to move your money to keep it safe."],
+            ["The US: banks", "No real bank fraud team asks for a code, or tells you to move your money to keep it safe."],
+            ["The US: health data", "A health organisation covered by HIPAA must tell the people affected by a breach without unreasonable delay, and within 60 days at most. That is slower than the EU's 72 hours, and it is a different law."],
+            ["The US: alerts", "Phone companies may let you switch off three kinds of alert, but not the Presidential Alert. An alert may hold a link or a phone number, so a link alone doesn't prove it's fake. Check it against your official alert service."],
             ["California, in the US", "From 1 January 2027, a large business's bot must not claim to be human. You must be able to ask for a person."],
             ["The UK", "Emergency Alerts never come by email and never ask for your details. They give a phone number or a GOV.UK link."],
             ["Anywhere else", "This lesson doesn't cover it yet. Check your local rules and your official alert service."]
