@@ -30,6 +30,33 @@ describe("authorship", () => {
     }
   });
 
+  // David, 2026-12-16: the footer's mark also sits to the left of the title on every page. It is the still image
+  // (moving art at the top would compete with reading), and decoration only, so its alt is empty: the footer
+  // already describes the picture, and screen readers would otherwise hear it twice.
+  it("puts the still mark, with empty alt text, first in the header of the hub, a lesson and the sources page", () => {
+    const hub = page("index.html");
+    renderHub(hub);
+    const sources = page("sources.html");
+    renderSources(sources);
+    const missing = lessonDoc(TRACK_IDS[0], getLesson(99));
+    for (const doc of [hub, sources, lessonDoc(TRACK_IDS[0]), lessonDoc(TRACK_IDS[0], essentials()[0]), missing]) {
+      const marks = doc.querySelectorAll("#top .brand-mark");
+      expect(marks).toHaveLength(1);
+      expect(doc.querySelector("#top").firstElementChild).toBe(marks[0]);
+      expect(marks[0].getAttribute("src")).toBe("mark/shared-world-still.svg");
+      expect(marks[0].getAttribute("alt")).toBe("");
+      expect(doc.querySelectorAll("img").length).toBeGreaterThan(0);
+    }
+  });
+
+  it("keeps the home page's static header, shown before the script runs, in step with the rendered one", () => {
+    const hub = page("index.html");
+    const staticMark = hub.querySelector("#top .brand-mark");
+    expect(staticMark.getAttribute("src")).toBe("mark/shared-world-still.svg");
+    expect(staticMark.getAttribute("alt")).toBe("");
+    expect(hub.querySelector("#top").firstElementChild).toBe(staticMark);
+  });
+
   it("carries a copyright line in every page's footer", () => {
     for (const name of ["index.html", "lesson.html", "sources.html"]) {
       expect(page(name).querySelector("footer").textContent).toContain(`© 2026 ${COURSE.author}.`);

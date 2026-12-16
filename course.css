@@ -151,9 +151,11 @@ a{color:var(--ink-2)}
 .tracks .t-who{font-weight:400;font-size:var(--fs-sm);color:var(--header-muted)}
 .tracks input{accent-color:var(--amber);width:22px;height:22px;margin:0}
 /* Wide screens: the track picker sits beside the title instead of under it, so the lesson starts higher. */
-.top #top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:start}
-.top #top > *{grid-column:1}
-.top #top > .tracks{grid-column:2;grid-row:1 / span 4;flex-direction:column;flex-wrap:nowrap;gap:0}
+.top #top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:24px;align-items:start}
+.top #top > *{grid-column:2}
+/* The mark sits in the first column, left of the title, and is decoration (empty alt). */
+.top #top > .brand-mark{grid-column:1;grid-row:1 / span 4;display:block;width:75px;height:50px;margin-top:8px;border-radius:var(--r-md)}
+.top #top > .tracks{grid-column:3;grid-row:1 / span 4;flex-direction:column;flex-wrap:nowrap;gap:0}
 
 /* Room under the header. main also has .wrap, whose padding shorthand would win over a plain
    main rule (a class beats an element) and leave the content touching the header. */
@@ -720,6 +722,7 @@ footer.foot{padding-bottom:calc(48px + 48px)}
   .lesson{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
   .top #top{display:block}
+  .top #top > .brand-mark{width:60px;height:40px;margin:0 0 12px}
   .top #top > .tracks{flex-direction:row;flex-wrap:wrap;gap:0 24px}
   .tracks-hint{max-width:none}
 }
