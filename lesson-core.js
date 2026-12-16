@@ -2004,12 +2004,20 @@ export function motif(id) {
 }
 const GO = `<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 11L11 5M6 5H11V10"/></svg></span>`;
 
+// The footer's mark and its two lines, as one small lockup at the top of the home and lesson pages (David,
+// 2026-12-16; not the Sources page, which is already full of content). The still
+// image only: moving art at the top would compete with reading. Its alt is empty because the words beside it
+// carry the meaning, and the footer describes the picture in full. The words match the footer's, word for word.
+export const BRAND_LINES = ["We're wired to look out for each other.", "Human by nature, kind by choice."];
+export const BRAND_MARK = `<div class="brand"><img class="brand-mark" src="mark/shared-world-still.svg" width="66" height="44" alt=""><p><b>${esc(BRAND_LINES[0])}</b><br><i>${esc(BRAND_LINES[1])}</i></p></div>`;
+
 export function renderHub(doc, { track = TRACK_IDS[0], now: clock = new Date(), query = "", onQuery } = {}) {
   const now = calendarDay(clock);
   const counts = tally(Object.values(CLAIMS), now);
   const readyCount = mainLessons().filter((l) => l.ready).length;
 
   doc.querySelector("#top").innerHTML = `
+    ${BRAND_MARK}
     <h1>${esc(COURSE.title)}</h1>
     <p class="sub"><b>${esc(COURSE.tagline)}</b> ${esc(COURSE.framing)}</p>
     <div class="facts">
@@ -2183,7 +2191,7 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   if (!lesson || !lesson.ready) {
     delete header.dataset.lesson;
     doc.title = `Lesson not available — ${COURSE.title}`;
-    top.innerHTML = `<h1>Lesson not available</h1>`;
+    top.innerHTML = `${BRAND_MARK}<h1>Lesson not available</h1>`;
     content.innerHTML = `<p>${lesson ? `${esc(lessonLabel(lesson))} is still in design.` : "There is no lesson with that number."} <a href="index.html">Back to the course overview</a>.</p>`;
     side.innerHTML = "";
     return;
@@ -2212,6 +2220,7 @@ export function renderLesson(doc, lesson, { track = TRACK_IDS[0], now: clock = n
   doc.title = `${lessonLabel(lesson)}: ${lesson.title} — ${COURSE.title}`;
   doc.querySelector("#back")?.setAttribute("href", `index.html?track=${track}`);
   top.innerHTML = `
+    ${BRAND_MARK}
     <p class="eyebrow"><span class="lesson-no">${esc(lessonLabel(lesson))}</span> ${esc(TRACKS[track].label)}</p>
     <h1>${esc(lesson.title)}</h1>
     <p class="sub">${esc(lesson.framing)}</p>
