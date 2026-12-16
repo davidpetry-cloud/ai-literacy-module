@@ -2044,8 +2044,8 @@ export function renderHub(doc, { track = TRACK_IDS[0], now: clock = new Date(), 
   const row = (l) => `<li class="lesson-row${l.ready ? "" : " pending"}" data-lesson="${l.n}">
       <span class="row-num" aria-hidden="true">${esc(bandNo(l))}</span>
       <div class="row-main">
-        <p class="row-top"><span class="lesson-no">${esc(lessonLabel(l))}</span> <span class="meta">${l.objectives.length} objectives</span></p>
         <h3>${link(l)}</h3>
+        <p class="row-top"><span class="lesson-no">${esc(lessonLabel(l))}</span> <span class="meta">${l.objectives.length} objectives</span></p>
         <p>${esc(l.framing)}</p>
       </div>
       <p class="row-foot">${status(l)}${l.ready ? GO : ""}</p>
