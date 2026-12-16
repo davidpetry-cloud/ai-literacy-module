@@ -185,7 +185,7 @@ describe("colour usage", () => {
   // and a recovery step in the wrong place. The last two carry meaning by shape, not colour alone.
   it("uses a dashed border only where the shape carries a meaning", () => {
     const dashed = rules.filter((r) => /border[\w-]*:[^;]*dashed/.test(r.body)).map((r) => r.sel).sort();
-    expect(dashed).toEqual([".card.pending", ".status.soon", ".chat .turn.you", ".rc-step.rc-off"].sort());
+    expect(dashed).toEqual([".card.pending", ".lesson-row.pending", ".status.soon", ".chat .turn.you", ".rc-step.rc-off"].sort());
   });
 
   it("makes the whole hub card the click target, with a focus ring around the card", () => {
@@ -345,6 +345,7 @@ describe("type", () => {
     [".block > h2", "lg"],
     [".sidebox h2", "md"],
     [".card h3", "lg"],
+    [".lesson-row h3", "lg"],
     [".tracks label", "md"],
     [".relevance", "md"],
     [".passage li > p", "md"]
@@ -623,7 +624,7 @@ describe("consistency", () => {
     expect(rules.find((r) => r.sel === ":focus-visible").body).toContain("outline:3px solid var(--focus)");
   });
 
-  it.each([".top h1", "h2", ".top .eyebrow", ".block > h2", ".card h3", ".subhead", ".sidebox h2"])(
+  it.each([".top h1", "h2", ".top .eyebrow", ".block > h2", ".card h3", ".lesson-row h3", ".subhead", ".sidebox h2"])(
     "%s sets its line height from a token",
     (sel) => expect(rules.find((r) => r.sel === sel)?.body, sel).toMatch(/line-height:var\(--lh-(display|heading)\)/)
   );

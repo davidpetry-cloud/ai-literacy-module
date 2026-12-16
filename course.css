@@ -220,6 +220,38 @@ h2{font-family:var(--serif);font-weight:600;font-size:var(--fs-xl);color:var(--i
 .status.soon{color:var(--ink-3);border-color:var(--edge);border-style:dashed}
 /* Built cards lift straight up on hover or keyboard focus, and the shadow deepens; cards in design stay flat. */
 .card:not(.pending):has(h3 a:hover),.card:not(.pending):has(h3 a:focus-visible){transform:translateY(-6px);border-color:var(--lc,var(--edge));box-shadow:var(--lift-hi)}
+/* Lessons: a numbered list of rows (David, 2026-12-16), so the course reads in order and the Essentials stay the
+   featured cards. A coloured number tab on the left, the title and framing in the middle, the status and arrow on
+   the right. The whole row is the title's link, with the focus ring drawn inside the row. */
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lesson-row{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:stretch;overflow:hidden;
+  background:var(--card);border:1.5px solid var(--edge);border-radius:var(--r-xl) var(--r-sm) var(--r-xl) var(--r-sm);
+  box-shadow:var(--lift);transition:box-shadow .35s var(--ease),border-color .2s}
+.row-num{display:grid;place-items:center;background:url(textures/stone.svg),var(--lcf,var(--lc));color:var(--on-lc);
+  font-family:var(--serif);font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.row-main{min-width:0;padding:16px 24px}
+.row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px;font-family:var(--sans)}
+.row-top .lesson-no{font-size:var(--fs-sm);border-radius:var(--r-lg) var(--r-sm) var(--r-lg) var(--r-sm);padding:2px 12px}
+.lesson-row .meta{font-size:var(--fs-sm);color:var(--muted)}
+.lesson-row h3{font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;margin:0 0 4px;line-height:var(--lh-heading);letter-spacing:-.01em;text-wrap:balance}
+.lesson-row h3 a{color:var(--ink);text-decoration-color:color-mix(in oklch,var(--lc,var(--edge)) 60%,transparent);text-underline-offset:4px}
+.row-main > p:not(.row-top){margin:0;max-width:var(--measure);color:var(--muted);font-size:var(--fs-sm)}
+.row-foot{display:flex;align-items:center;gap:16px;margin:0;padding:16px 24px 16px 0}
+.row-foot .status{align-self:center}
+.lesson-row h3 a::after{content:"";position:absolute;inset:0}
+.lesson-row:has(h3 a){cursor:pointer}
+.lesson-row h3 a:focus-visible{outline:none}
+.lesson-row h3 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:-6px}
+.lesson-row:not(.pending):has(h3 a:hover),.lesson-row:not(.pending):has(h3 a:focus-visible){border-color:var(--lc,var(--edge));box-shadow:var(--lift-hi)}
+.lesson-row:has(h3 a:hover) h3 a{text-decoration-thickness:2px;text-decoration-color:var(--lc,var(--edge))}
+.lesson-row:has(h3 a:hover) .go,.lesson-row:has(h3 a:focus-visible) .go{background:var(--lcf,var(--lc));border-color:var(--lcf,var(--lc));color:var(--on-lc)}
+.lesson-row.pending{box-shadow:none;border-style:dashed;border-left-style:solid}
+@media (max-width:639px){
+  .lesson-row{grid-template-columns:56px minmax(0,1fr)}
+  .row-num{grid-row:1 / span 2;font-size:var(--fs-lg)}
+  .row-main{padding:12px 16px 4px}
+  .row-foot{grid-column:2;padding:0 16px 12px}
+}
 .group-label{font-family:var(--sans);font-size:var(--fs-sm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .group-label::after{content:"";flex:1 1 96px;min-width:96px;height:2px;background:var(--lc)}
 .group-label b{color:var(--lc)}
@@ -728,9 +760,10 @@ footer.foot{padding-bottom:calc(48px + 48px)}
   .facts,.top .sub,.top .eyebrow{color:#333}
   .tracks,.btn,.back,.theme-toggle,.foot,.toc{display:none}
   .card{box-shadow:none;transform:none}
+  .lesson-row{box-shadow:none}
   .lesson{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
-  .block,.card{break-inside:avoid}
+  .block,.card,.lesson-row{break-inside:avoid}
 }
 .kind-art{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
 .kind-art picture{display:block}

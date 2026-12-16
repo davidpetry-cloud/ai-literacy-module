@@ -2038,11 +2038,23 @@ export function renderHub(doc, { track = TRACK_IDS[0], now: clock = new Date(), 
         <p class="card-foot">${status(l)}${l.ready ? GO : ""}</p>
       </div>
     </article>`;
+  // Lessons are a numbered list of rows, not cards (David, 2026-12-16), so they read as the course in order and
+  // the Essentials stay the featured cards. The number is a coloured tab in the lesson's own colour; it is
+  // decoration, because the chip and the title already say it. One link per row, the title, like the cards.
+  const row = (l) => `<li class="lesson-row${l.ready ? "" : " pending"}" data-lesson="${l.n}">
+      <span class="row-num" aria-hidden="true">${esc(bandNo(l))}</span>
+      <div class="row-main">
+        <p class="row-top"><span class="lesson-no">${esc(lessonLabel(l))}</span> <span class="meta">${l.objectives.length} objectives</span></p>
+        <h3>${link(l)}</h3>
+        <p>${esc(l.framing)}</p>
+      </div>
+      <p class="row-foot">${status(l)}${l.ready ? GO : ""}</p>
+    </li>`;
   // Lessons in their three themes; each theme has one colour family, and its name says it in words too.
   const lessons = GROUPS.map((g) => {
     const ls = mainLessons().filter((l) => g.lessons.includes(l.n));
     const span = ls.length > 1 ? `Lessons ${ls[0].n}–${ls[ls.length - 1].n}` : `Lesson ${ls[0].n}`;
-    return `<div class="lesson-group" data-group="${g.id}"><p class="group-label"><b>${esc(g.name)}</b> <span>${span}</span></p><div class="cards">${ls.map(card).join("")}</div></div>`;
+    return `<div class="lesson-group" data-group="${g.id}"><p class="group-label"><b>${esc(g.name)}</b> <span>${span}</span></p><ol class="lesson-list">${ls.map(row).join("")}</ol></div>`;
   }).join("");
   // Essentials sit in a dark frame of their own, like the Singapore Math hub's access band: solid cards on the
   // rosette lattice, so they read as a different kind of thing from the lessons.
