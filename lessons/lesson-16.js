@@ -11,9 +11,9 @@
  * 2026-12-15: the concrete stage is the `crisis-clock` exercise ("Crisis
  * Clock"), the pictorial the coordination `board`. Every deadline quoted was
  * read in the law's own text first (the EU texts in the Official Journal on
- * 2026-12-15). Asia-Pacific (event 8 in the design) and the US alert and HIPAA
- * rows wait for their sources. The new claims are model proposals, open for
- * review; none is attested.
+ * 2026-12-15). The US, Japan, Australia and Colorado rows and the Tokyo-office
+ * event (professionals track only, 2026-12-16) came after their sources were
+ * read. The new claims are model proposals, open for review; none is attested.
  */
 
 export default {
@@ -248,7 +248,8 @@ export default {
               { id: "privacy", label: "Privacy team", short: "Privacy" },
               { id: "security", label: "IT and security", short: "Security" },
               { id: "compliance", label: "Compliance", short: "Compliance" },
-              { id: "us", label: "New York office", short: "New York" }
+              { id: "us", label: "New York office", short: "New York" },
+              { id: "tokyo", label: "Tokyo office", short: "Tokyo" }
             ],
             soon: [
               { id: "now", label: "Now: within the hour" },
@@ -329,6 +330,16 @@ export default {
                 text: "\"Your account was hit by the flood in Europe. Read us the code we just sent to your phone.\"",
                 key: { real: "fake", who: "us", soon: "now" },
                 why: "It's fake. No real bank fraud team asks for a code. The New York office warns its customers now."
+              },
+              {
+                id: "tokyo-warning",
+                time: "10:00",
+                alt: "04:00",
+                kind: "text",
+                from: "Staff at the Tokyo office, on their phones. It is 18:00 in Tokyo.",
+                text: "A message with a link: \"Earthquake early warning for Tokyo. Verify your account at this link to keep access.\"",
+                key: { real: "fake", who: "tokyo", soon: "now" },
+                why: "It's fake. Japan's weather agency says messages made to look like its earthquake warnings have nothing to do with it. Don't open their links. The Tokyo office tells staff now, and points them to the TV, the radio or the phone's own alert."
               },
               {
                 id: "draft",
