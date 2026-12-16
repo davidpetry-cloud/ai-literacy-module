@@ -29,6 +29,8 @@ export const SOURCES = [
   { lessons: [16], apa: "Japan Meteorological Agency. (2007). *Limitations of the Earthquake Early Warning*. Retrieved December 16, 2026, from", url: "https://www.jma.go.jp/jma/en/Activities/eew3.html" },
   { lessons: [16], apa: "*Scams Prevention Framework Act 2025* (Cth). (2025).", url: "https://www.legislation.gov.au/C2025A00015/asmade/text" },
   { lessons: [16], apa: "*Competition and Consumer (Scams Prevention Framework—Regulated Sectors) Designation 2026* (Cth). (2026).", url: "https://www.legislation.gov.au/F2026L00627/asmade/text" },
+  { lessons: [16], apa: "Colorado General Assembly. (2026). *Conversational artificial intelligence service operator requirements* (H.B. 26-1263, ch. 208, Session Laws of Colorado 2026, pp. 1197–1203). Retrieved December 16, 2026, from", url: "https://leg.colorado.gov/bills/hb26-1263" },
+  { lessons: [16], apa: "Colorado General Assembly. (2026). *Automated decision-making technology* (S.B. 26-189, ch. 131, Session Laws of Colorado 2026). Retrieved December 16, 2026, from", url: "https://leg.colorado.gov/bills/sb26-189" },
   { lessons: [16], apa: "GOV.UK. (n.d.). *About Emergency Alerts*. Retrieved December 15, 2026, from", url: "https://www.gov.uk/alerts" },
   { lessons: [16], apa: "GOV.UK. (n.d.). *How emergency alerts work*. Retrieved December 15, 2026, from", url: "https://www.gov.uk/alerts/how-alerts-work" },
   { lessons: [3], apa: "Adolescent Sleep Working Group, Committee on Adolescence, & Council on School Health. (2014). School start times for adolescents. *Pediatrics, 134*(3), 642–649.", url: "https://doi.org/10.1542/peds.2014-1697" },

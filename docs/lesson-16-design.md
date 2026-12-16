@@ -297,9 +297,13 @@ the Federal Register of Legislation; most duties apply from 31 March 2027.
 
 **Left out.** Event 8 stays as built: no Tokyo-office event was added to the clock. No
 Australian alert claim: Scamwatch and the Emergency Alert site refused scripted reading.
-No new US state rows: Utah and California were already covered (`ai-disclosure-laws`,
-`california-human-agent-law`); Colorado's AI Act (SB24-205, start moved to 30 June 2026 by
-SB25B-004) was left out because a change in the 2026 session could not be ruled out.
+One US state row added (2026-12-16): `colorado-chatbot-disclosure` (HB26-1263, read on
+leg.colorado.gov). Colorado's 2024 AI Act (SB24-205) no longer stands: SB26-189 repealed and
+reenacted it as rules for automated decisions in hiring, lending, housing and the like, from
+1 January 2027, so it has no row (it is not an emergency rule). HB26-1263 leaves out customer
+service bots, so it does not match event 4. Utah and California were already covered
+(`ai-disclosure-laws`, `california-human-agent-law`). Not checked: how the two Colorado Acts
+fit together, and enforcement of HB26-1263.
 
 **Deviations from the design, for David to keep or change:**
 1. Crisis Clock is 12 minutes, not 14, so the lesson adds up to 45.
