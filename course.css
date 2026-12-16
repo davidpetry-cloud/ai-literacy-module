@@ -241,7 +241,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:var(--fs-xl);color:var(--i
 .lesson-row .meta{font-size:var(--fs-sm);color:var(--muted)}
 .lesson-row h3{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere;font-family:var(--serif);font-size:var(--fs-lg);font-weight:600;margin:0 0 4px;line-height:var(--lh-heading);letter-spacing:-.01em;text-wrap:balance}
 .lesson-row h3 a{color:var(--ink);text-decoration-color:color-mix(in oklch,var(--lc,var(--edge)) 60%,transparent);text-underline-offset:4px}
-.row-main > p:not(.row-top){flex:1 0 100%;margin:0;max-width:var(--measure);color:var(--muted);font-size:var(--fs-base)}
+.row-main > p:not(.row-top){flex:1 0 100%;margin:0;max-width:var(--measure);color:var(--muted);font-size:var(--fs-sm)}
 .row-foot{display:flex;align-items:center;gap:16px;margin:0;padding:12px 24px 12px 0}
 .row-foot .status{align-self:center}
 .lesson-row h3 a::after{content:"";position:absolute;inset:0}
@@ -259,9 +259,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:var(--fs-xl);color:var(--i
   .row-top{margin:4px 0 8px}
   .row-foot{grid-column:2;padding:0 16px 12px}
 }
-.group-label{font-family:var(--sans);font-size:var(--fs-sm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.group-label{font-family:var(--sans);font-size:var(--fs-md);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .group-label::after{content:"";flex:1 1 96px;min-width:96px;height:2px;background:var(--lc)}
-.group-label b{color:var(--lc)}
+.group-label b{color:var(--lc);min-width:0;overflow-wrap:anywhere}
 .group-label span{color:var(--ink-3);letter-spacing:.04em}
 .lesson-group[data-group="using"]{--lc:var(--l3)} .lesson-group[data-group="building"]{--lc:var(--l7)} .lesson-group[data-group="manipulation"]{--lc:var(--l11)}
 /* Essentials: a dark frame of their own, like the Singapore Math hub's access band (David, 2026-10-20). The
