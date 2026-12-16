@@ -45,7 +45,7 @@ function provenance(record, now) {
     return `<dl><dt>Rejected by</dt><dd>${esc(r.by)}${r.role ? ` · ${esc(r.role)}` : ""}</dd><dt>Reason</dt><dd>${esc(r.reason)}</dd><dt>Reviewed</dt><dd>${esc(r.reviewed)}</dd></dl>`;
   }
   if (a.source === SOURCE.MODEL) {
-    return `<dl><dt>Proposed by</dt><dd>${esc(a.model)} (a model)</dd><dt>Reasoning</dt><dd>${esc(a.rationale)}</dd><dt>Signed by</dt><dd>Nobody yet. Treat as unverified.</dd></dl>`;
+    return `<dl><dt>Proposed by</dt><dd>${esc(a.model)} (a model)</dd><dt>Reasoning</dt><dd>${markJapanese(esc(a.rationale))}</dd><dt>Signed by</dt><dd>Nobody yet. Treat as unverified.</dd></dl>`;
   }
   // Whole calendar days from today to the lapse date, so the count never drops a day after midday UTC
   // (the ledger's daysRemaining counts to the current time of day).
@@ -2130,7 +2130,9 @@ const plain = (apa) => apa.replace(/\*/g, "");
 /** APA orders by the first author's surname; ignore the italics markers when sorting. */
 export const sortedSources = () => [...SOURCES].sort((a, b) => plain(a.apa).localeCompare(plain(b.apa), "en", { sensitivity: "base" }));
 /** Escape first, then turn *marked* spans into italics, so source text can never inject markup. */
-export const apaHtml = (apa) => esc(apa).replace(/\*([^*]+)\*/g, "<i>$1</i>");
+/** Mark runs of Japanese so screen readers switch voice (WCAG 3.1.2, language of parts). Takes escaped HTML. */
+export const markJapanese = (h) => h.replace(/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]+(?:[\s・、。「」]*[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]+)*/g, (m) => `<span lang="ja">${m}</span>`);
+export const apaHtml = (apa) => markJapanese(esc(apa).replace(/\*([^*]+)\*/g, "<i>$1</i>"));
 const lessonList = (ns) => labelList(ns);
 
 const REPO = "https://github.com/davidpetry-cloud/ai-literacy-module";

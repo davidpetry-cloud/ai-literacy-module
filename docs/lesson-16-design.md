@@ -284,9 +284,22 @@ link, and no readable official source says otherwise. Not opened: who counts as 
 entity (45 CFR 160.103), US state breach laws, and new US state AI-disclosure laws since
 Essentials 3. The ledger and the Sources page now list Essentials 1 to 4 first, as the hub does.
 
-**Left out.** Asia-Pacific (Japan's earthquake early warnings, Australia's Scamwatch): Scamwatch
-refused scripted reading on 2026-12-15, and David chose to ship without them. The US federal
-alert and breach rules are now in; US states are not.
+**Asia-Pacific rows (added 2026-12-16).** Three rows, three proposed claims, eight sources.
+`jma-eew-seconds`: an Earthquake Early Warning comes a few seconds, at most a few tens of
+seconds, before strong shaking and can come too late near the centre; protect yourself first.
+`jma-fake-eew`: JMA says emails and posts disguised as warnings have nothing to do with it,
+and it never visits homes or collects personal details in surveys. Both were read in Japanese
+on JMA's own pages (the model's translations need checking); the fake-warning press releases
+date from 2008 and 2014 but JMA's current page (updated 2026-12-15) still lists them.
+`au-scams-framework`: the Scams Prevention Framework Act 2025 and the Regulated Sectors
+Designation 2026 (banks, telecoms, and social media, search and messaging services), read on
+the Federal Register of Legislation; most duties apply from 31 March 2027.
+
+**Left out.** Event 8 stays as built: no Tokyo-office event was added to the clock. No
+Australian alert claim: Scamwatch and the Emergency Alert site refused scripted reading.
+No new US state rows: Utah and California were already covered (`ai-disclosure-laws`,
+`california-human-agent-law`); Colorado's AI Act (SB24-205, start moved to 30 June 2026 by
+SB25B-004) was left out because a change in the 2026 session could not be ruled out.
 
 **Deviations from the design, for David to keep or change:**
 1. Crisis Clock is 12 minutes, not 14, so the lesson adds up to 45.

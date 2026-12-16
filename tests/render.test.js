@@ -2536,7 +2536,7 @@ describe("attested claim cards count whole days", () => {
 });
 
 // Essentials 4: the Crisis Clock and the coordination board (built 2026-12-15).
-import { clockStatus, boardStatus, REAL_LABEL, EVENT_KIND } from "../lesson-core.js";
+import { clockStatus, boardStatus, REAL_LABEL, EVENT_KIND, apaHtml } from "../lesson-core.js";
 const essentials4 = getLesson(16);
 const e4Doc = (track) => lessonDoc(track, essentials4);
 const clockData = (track) => essentials4.stages[0].tracks[track].clock;
@@ -2670,7 +2670,10 @@ describe.each(TRACK_IDS)("essentials 4, %s track", (track) => {
       expect(CLAIMS, id).toHaveProperty(id);
       expect(CLAIMS[id].attestation.source, id).toBe(CLAIMS[id].attestation.source === "practitioner" ? "practitioner" : "model");
     }
-    for (const id of ["real-alerts-never-ask", "wea-us", "public-warning-duty", "gdpr-health-special", "gdpr-breach-clock", "hipaa-breach-clock", "nis2-reporting", "dora-reporting", "ai-public-text-disclosure", clock.claim]) {
+    // Japanese source titles and quotes are marked so screen readers switch voice (WCAG 3.1.2).
+    expect(apaHtml("JMA. (n.d.). *緊急地震速報について* [About]. Retrieved")).toContain('<i><span lang="ja">緊急地震速報について</span></i>');
+    expect(apaHtml("Plain English only.")).not.toContain("lang=");
+    for (const id of ["real-alerts-never-ask", "wea-us", "jma-eew-seconds", "jma-fake-eew", "au-scams-framework", "public-warning-duty", "gdpr-health-special", "gdpr-breach-clock", "hipaa-breach-clock", "nis2-reporting", "dora-reporting", "ai-public-text-disclosure", clock.claim]) {
       expect(CLAIMS[id].attestation.source, id).toBe("model");
       expect(CLAIMS[id].attestation.by, id).toBeNull();
     }

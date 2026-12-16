@@ -481,6 +481,9 @@ export default {
       principles: [
         "real-alerts-never-ask",
         "wea-us",
+        "jma-eew-seconds",
+        "jma-fake-eew",
+        "au-scams-framework",
         "public-warning-duty",
         "bank-fraud-call-ftc",
         "gdpr-health-special",
@@ -507,6 +510,9 @@ export default {
             ["The US: alerts", "Phone companies may let you switch off three kinds of alert, but not the Presidential Alert. An alert may hold a link or a phone number, so a link alone doesn't prove it's fake. Check it against your official alert service."],
             ["California, in the US", "From 1 January 2027, a large business's bot must not claim to be human. You must be able to ask for a person."],
             ["The UK", "Emergency Alerts never come by email and never ask for your details. They give a phone number or a GOV.UK link."],
+            ["Japan: alerts", "An Earthquake Early Warning comes a few seconds before strong shaking, at most a few tens of seconds. Near the centre it can come too late. Protect yourself first."],
+            ["Japan: fake alerts", "Japan's weather agency says emails and posts made to look like earthquake warnings have nothing to do with it. Don't open their links."],
+            ["Australia: banks, phone companies and platforms", "They must take reasonable steps against scams and let you report one easily. Most of these duties start on 31 March 2027."],
             ["Anywhere else", "This lesson doesn't cover it yet. Check your local rules and your official alert service."]
           ]
         },
