@@ -403,7 +403,7 @@ input::placeholder{color:#B0B0B0}</style>
       title: "Levels, groups and calmer defaults",
       minutes: 8,
       targets: ["7.1", "7.3"],
-      principles: ["wcag-structure", "contrast-thresholds", "mindful-ux", "wellbeing-habits"],
+      principles: ["wcag-structure", "contrast-thresholds", "mindful-ux", "wellbeing-habits", "tiktok-dsa-fine"],
       tables: [
         {
           title: "WCAG 2.2 at a glance (W3C, 2023)",
@@ -437,6 +437,16 @@ input::placeholder{color:#B0B0B0}</style>
           ]
         },
         {
+          title: "In the news: the EU fines TikTok €1.91 billion (17 December 2026)",
+          head: ["What the European Commission found", "What TikTok must change"],
+          rows: [
+            ["Infinite scroll, autoplay and personal feeds make it very hard to stop watching.", "Turn off key addictive features, such as infinite scroll."],
+            ["Its screen-time limits don't really help people manage their time.", "Add screen-time breaks that work."],
+            ["Many teens use it at night, which harms their sleep.", "Stop minors using the app at night."],
+            ["It didn't properly check what its design does to people's well-being.", "Send the Commission a plan by the end of May 2027."]
+          ]
+        },
+        {
           title: "This course, audited",
           head: ["What we checked", "What we found"],
           verify: ["contrast", "focus", "targets", "reflow", "motion", "status", "calm", null],
@@ -455,6 +465,7 @@ input::placeholder{color:#B0B0B0}</style>
       moves: [
         "Walk through the four WCAG principles. For each, ask for a part of today's screen that failed it.",
         "Read the patterns table. For the screen, learners write one calmer default and one natural pause point.",
+        "Read the TikTok case. For each change the Commission ordered, find the row in the patterns table that it matches.",
         "Show \"This course, audited\". Ask what they would check first on a tool they use."
       ],
       say: [
