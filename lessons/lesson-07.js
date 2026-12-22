@@ -443,7 +443,8 @@ input::placeholder{color:#B0B0B0}</style>
             ["Infinite scroll, autoplay and personal feeds make it very hard to stop watching.", "Turn off key addictive features, such as infinite scroll."],
             ["Its screen-time limits don't really help people manage their time.", "Add screen-time breaks that work."],
             ["Many teens use it at night, which harms their sleep.", "Stop minors using the app at night."],
-            ["It didn't properly check what its design does to people's well-being.", "Send the Commission a plan by the end of May 2027."]
+            ["It didn't properly check what its design does to people's well-being.", "Send the Commission a plan by the end of May 2027."],
+            ["TikTok's side: it strongly disagrees, and calls the decision political.", "The decision stands for now. TikTok says it will appeal to the EU courts."]
           ]
         },
         {

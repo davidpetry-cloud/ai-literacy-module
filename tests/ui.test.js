@@ -227,6 +227,14 @@ describe("colour usage", () => {
 
   // "anywhere" lowers a cell's narrowest width to one letter, so an auto-layout table squeezes its
   // label column until words split: "Autho / rity", "A / A / A" (UX audit 2026-10, finding 1).
+  it("keeps the large-text layout for narrow screens: tags wrap, boxes shrink and reference tables stack", () => {
+    const css = readFileSync(new URL("../course.css", import.meta.url), "utf8");
+    const block = css.match(/@media \(max-width:18em\)\{([\s\S]*?)\n\}/)?.[1] ?? "";
+    expect(block).toContain("body *{min-width:0}");
+    expect(block).toMatch(/table\.ref[^{]*:is\(thead,tbody,tr,th,td\)\{display:block\}/);
+    expect(css).not.toMatch(/\.targets\{[^}]*nowrap/);
+  });
+
   it("never lets a reference table's labels break mid-word; only body cells, which may hold an address", () => {
     const thRules = rules.filter((r) => r.sel.split(",").some((s) => /\.ref\b.*\bth\b/.test(s.trim())));
     for (const r of thRules) expect(r.body, r.sel).not.toContain("overflow-wrap:anywhere");

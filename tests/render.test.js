@@ -2645,7 +2645,11 @@ describe.each(TRACK_IDS)("essentials 4, %s track", (track) => {
     d.querySelector("#cc-next").click();
     choose(d, 0, "real", clock.events[0].key.real);
     d.querySelector('.cc-reveal[data-event="0"]').click();
+    d.querySelector("#cb-reveal").click();
     d.querySelector("#cc-reset").click();
+    expect(d.querySelector("#cb-figure .sh-answers")).toBeNull();
+    expect(d.querySelector("#cb-figure .g-aim")).toBeNull();
+    expect(d.querySelector("#cb-reveal").textContent).toBe("Show the answers");
     expect([...d.querySelectorAll(".cc-event")].map((li) => li.hidden)).toEqual(clock.events.map((_, i) => i > 0));
     expect(d.querySelectorAll(".clock input:checked")).toHaveLength(0);
     expect(d.querySelector("#cc-1-answer").hidden).toBe(true);
