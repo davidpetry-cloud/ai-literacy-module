@@ -388,7 +388,7 @@ details[open] > summary::before{content:"▾" / ""}
 .sense{font-family:var(--sans);font-size:var(--fs-base);font-weight:600;color:var(--teal-text);margin:0 0 12px}
 .stage-meta{margin:0 0 12px}
 .subhead{font-family:var(--serif);font-size:var(--fs-md);font-weight:600;color:var(--ink);margin:0 0 8px;line-height:var(--lh-heading)}
-.targets{font-family:var(--sans);font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}
+.targets{font-family:var(--sans);font-size:var(--fs-xs);color:var(--muted)}
 .context{font-style:italic;color:var(--ink-3)}
 /* Visual refresh item 2 (2026-10-13): one box language. Learner material is a solid --edge tray; notes
    carry a 4px left rule in their own colour; dashed is kept for meanings carried by shape (see the UI test). */
@@ -749,6 +749,25 @@ footer.foot{padding-bottom:calc(48px + 48px)}
     .card-band{padding:0 12px 0 16px}
   }
   .basis td:first-child{width:auto}
+}
+
+/* Large text on a narrow screen (WCAG 1.4.4; Essentials 4 review, 2026-12-22). 18em is narrower than a 320px phone
+   at the default text size, so this only applies once the reader enlarges text. Boxes shrink to the screen and a
+   long word breaks only when it can't fit, so nothing needs sideways scrolling. */
+@media (max-width:18em){
+  body{overflow-wrap:anywhere}
+  body *{min-width:0}
+  /* Tables: labels never split (UX audit 2026-10, finding 1). Reference tables stack, label over answer;
+     a grid that is still too wide scrolls inside its .figure, so the page never does. */
+  table.ref:not(.ref-wrap *),table.ref:not(.ref-wrap *) :is(thead,tbody,tr,th,td){display:block}
+  table.ref tbody td{padding-left:16px}
+  .pf{white-space:nowrap}
+  .top .eyebrow{font-size:var(--fs-lg)}
+  .hdr-row{flex-wrap:wrap}
+  .theme-toggle{margin-left:0}
+  .claim-group > summary,.kind,.kind-art{flex-wrap:wrap}
+  .cg-text{flex-basis:100%}
+  input:not([type=radio],[type=checkbox],[type=color]){max-width:100%}
 }
 @media print{
   :root,:root[data-theme="dark"]{

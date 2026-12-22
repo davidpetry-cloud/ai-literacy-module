@@ -1522,6 +1522,8 @@ function wireClock(doc, clock) {
         rb.firstChild.textContent = "Show the answer";
       }
       for (const a of box.querySelectorAll(".pc-answer")) a.hidden = true;
+      // The board's answers close too: they cover every event, and the message below says they're hidden.
+      boardShown = false;
       status();
       drawBoard();
       box.querySelector("input").focus();
